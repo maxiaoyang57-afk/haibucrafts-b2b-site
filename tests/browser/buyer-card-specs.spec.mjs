@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
-const selection = JSON.parse(readFileSync('scripts/data/buyer-card-selection-20261107.json', 'utf8')).products;
+const selection = JSON.parse(readFileSync('scripts/data/buyer-card-selection.json', 'utf8')).products;
 const products = JSON.parse(readFileSync('assets/v2/product-catalog.json', 'utf8')).products;
-const paths = { 'slime-charms': '/products/slime-charms-wholesale/', 'polymer-clay-slices': '/products/polymer-clay-slices-wholesale/', 'resin-charms': '/products/resin-charms-for-slime/' };
+const paths = { 'slime-charms': '/products/slime-charms-wholesale/', 'polymer-clay-slices': '/products/polymer-clay-slices-wholesale/', 'resin-charms': '/products/resin-charms-for-slime/', 'sequins-glitter-confetti': '/products/sequins-glitter-confetti/' };
 
 for (const [category, path] of Object.entries(paths)) {
   test(`${category}: compare facts, exact SKU search and inquiry context`, async ({ page }) => {

@@ -1,0 +1,551 @@
+{
+  "scope": "20 existing products per active category. Source references support SKU-level material claims.",
+  "products": [
+    {
+      "sku": "SLM26529",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-purchasing-20261002.json",
+        "scripts/data/haibu-new-products-20260909.json"
+      ]
+    },
+    {
+      "sku": "SLM10012",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/verified-product-specs-20261104.json",
+        "scripts/data/haibu-purchasing-20261002.json"
+      ]
+    },
+    {
+      "sku": "SLM10093",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/verified-product-specs-20261104.json"
+      ]
+    },
+    {
+      "sku": "SLM10094",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/verified-product-specs-20261104.json"
+      ]
+    },
+    {
+      "sku": "SLM707",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/verified-product-specs-20261104.json"
+      ]
+    },
+    {
+      "sku": "YX710",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/monica-reviewed-batch-36-20261102.json"
+      ]
+    },
+    {
+      "sku": "SLM10060",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261026-monica.json"
+      ]
+    },
+    {
+      "sku": "SLM10058",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261026-monica.json"
+      ]
+    },
+    {
+      "sku": "SLM10072",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261025-books.json"
+      ]
+    },
+    {
+      "sku": "SLM2054",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261019.json"
+      ]
+    },
+    {
+      "sku": "SLM26438",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261019.json"
+      ]
+    },
+    {
+      "sku": "SLM-RX488",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261016-supplement.json"
+      ]
+    },
+    {
+      "sku": "SLM10005",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/issue-12-slime-products.json"
+      ]
+    },
+    {
+      "sku": "SLM10001",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/issue-12-slime-products.json"
+      ]
+    },
+    {
+      "sku": "SLM10002",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/issue-12-slime-products.json"
+      ]
+    },
+    {
+      "sku": "SLM10003",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/issue-12-slime-products.json"
+      ]
+    },
+    {
+      "sku": "SLM10004",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/issue-12-slime-products.json"
+      ]
+    },
+    {
+      "sku": "SLM10008",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/issue-12-slime-products.json"
+      ]
+    },
+    {
+      "sku": "SLM10009",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/issue-12-slime-products.json"
+      ]
+    },
+    {
+      "sku": "SLM574",
+      "category": "slime-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20260909.json"
+      ]
+    },
+    {
+      "sku": "YX053",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/monica-reviewed-batch-36-20261102.json"
+      ]
+    },
+    {
+      "sku": "YX329",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/monica-reviewed-batch-36-20261102.json"
+      ]
+    },
+    {
+      "sku": "YX625",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/monica-reviewed-batch-36-20261102.json"
+      ]
+    },
+    {
+      "sku": "YX076",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/monica-reviewed-batch-37-20261102.json"
+      ]
+    },
+    {
+      "sku": "YX100",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/monica-reviewed-batch-37-20261102.json"
+      ]
+    },
+    {
+      "sku": "YX124",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/monica-reviewed-batch-37-20261102.json"
+      ]
+    },
+    {
+      "sku": "YX273",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/monica-reviewed-batch-37-20261102.json"
+      ]
+    },
+    {
+      "sku": "YX490",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261102-monica-36.json"
+      ]
+    },
+    {
+      "sku": "YX165",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261102-monica-37.json"
+      ]
+    },
+    {
+      "sku": "YX3392",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261102-monica-37.json"
+      ]
+    },
+    {
+      "sku": "YX693",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261102-monica-37.json"
+      ]
+    },
+    {
+      "sku": "YX231",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261102-monica-37.json"
+      ]
+    },
+    {
+      "sku": "YX241",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261102-monica-37.json"
+      ]
+    },
+    {
+      "sku": "YX219",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261102-monica-37.json"
+      ]
+    },
+    {
+      "sku": "YX264",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261102-monica-37.json"
+      ]
+    },
+    {
+      "sku": "YX198",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261102-monica-37.json"
+      ]
+    },
+    {
+      "sku": "YX247",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261102-monica-37.json"
+      ]
+    },
+    {
+      "sku": "YX251",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261102-monica-37.json"
+      ]
+    },
+    {
+      "sku": "YX215",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261022-supplement.json"
+      ]
+    },
+    {
+      "sku": "YX479",
+      "category": "polymer-clay-slices",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261022-supplement.json"
+      ]
+    },
+    {
+      "sku": "RW26883",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/monica-reviewed-batch-36-20261102.json"
+      ]
+    },
+    {
+      "sku": "RW26880",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/monica-reviewed-batch-36-20261102.json"
+      ]
+    },
+    {
+      "sku": "RW26890",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/monica-reviewed-batch-36-20261102.json"
+      ]
+    },
+    {
+      "sku": "RW26901",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/monica-reviewed-batch-36-20261102.json"
+      ]
+    },
+    {
+      "sku": "RW26898",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/monica-reviewed-batch-36-20261102.json"
+      ]
+    },
+    {
+      "sku": "RW26866",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/monica-reviewed-batch-36-20261102.json"
+      ]
+    },
+    {
+      "sku": "RW26761",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/monica-reviewed-batch-36-20261102.json"
+      ]
+    },
+    {
+      "sku": "RW1917",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261013.json"
+      ]
+    },
+    {
+      "sku": "RW26051",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/verified-product-specs-20261104.json"
+      ]
+    },
+    {
+      "sku": "RW26135",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261116-monica-51.json"
+      ]
+    },
+    {
+      "sku": "RW26065",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261116-monica-51.json"
+      ]
+    },
+    {
+      "sku": "RW26076",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261116-monica-52.json"
+      ]
+    },
+    {
+      "sku": "RW21189-002502",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261116-monica-51.json"
+      ]
+    },
+    {
+      "sku": "RW979",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261116-monica-51.json"
+      ]
+    },
+    {
+      "sku": "RW1291",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261116-monica-51.json"
+      ]
+    },
+    {
+      "sku": "RW26064",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261116-monica-51.json"
+      ]
+    },
+    {
+      "sku": "RW26050",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261116-monica-51.json"
+      ]
+    },
+    {
+      "sku": "RW002747",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261116-monica-52.json"
+      ]
+    },
+    {
+      "sku": "RW25947",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261116-monica-51.json"
+      ]
+    },
+    {
+      "sku": "RW2552",
+      "category": "resin-charms",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261116-monica-52.json"
+      ]
+    },
+    {
+      "sku": "YM109-2",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261101-monica-35.json"
+      ]
+    },
+    {
+      "sku": "MA1501",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261022.json"
+      ]
+    },
+    {
+      "sku": "MA228",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261022.json"
+      ]
+    },
+    {
+      "sku": "MA606",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261022-supplement.json"
+      ]
+    },
+    {
+      "sku": "MA173",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261020.json"
+      ]
+    },
+    {
+      "sku": "MA182",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261020-colors.json"
+      ]
+    },
+    {
+      "sku": "MA274",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261018-supplement.json"
+      ]
+    },
+    {
+      "sku": "MA",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261018-supplement.json"
+      ]
+    },
+    {
+      "sku": "MA168",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261013.json"
+      ]
+    },
+    {
+      "sku": "MA059",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20261018-supplement.json"
+      ]
+    },
+    {
+      "sku": "MA175",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20260909.json"
+      ]
+    },
+    {
+      "sku": "MA612",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": [
+        "scripts/data/haibu-new-products-20260909.json"
+      ]
+    },
+    {
+      "sku": "MA084",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": []
+    },
+    {
+      "sku": "YM109",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": []
+    },
+    {
+      "sku": "MA602",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": []
+    },
+    {
+      "sku": "MA109",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": []
+    },
+    {
+      "sku": "MA225",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": []
+    },
+    {
+      "sku": "MA119",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": []
+    },
+    {
+      "sku": "MA041",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": []
+    },
+    {
+      "sku": "MA302",
+      "category": "sequins-glitter-confetti",
+      "sourceRefs": []
+    }
+  ]
+}

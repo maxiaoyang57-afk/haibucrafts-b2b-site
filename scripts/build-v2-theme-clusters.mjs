@@ -36,7 +36,7 @@ if (!catalog.count || catalog.count !== catalog.products.length) {
 const clusters = [
   { slug: 'food-and-treats', name: 'Food & Treat Themes', title: 'Food-Themed Craft Add-ins: Fruit & Bakery', description: 'Source original fruit and bakery craft add-ins across charms, clay slices and resin pieces for wholesale assortments.', intro: 'Build bright produce stories or warm bakery assortments with generic, original motifs rather than licensed characters.', themes: ['fruit', 'bakery'], focusLinks: [['Candy Charms for Slime', '/products/slime-charms/candy-charms-for-slime/'], ['Polymer Clay Sprinkles', '/products/polymer-clay-slices/polymer-clay-sprinkles-wholesale/']] },
   { slug: 'nature-inspired', name: 'Nature-Inspired Themes', title: 'Nature-Inspired Craft Add-ins: Ocean & Floral', description: 'Explore original ocean and floral craft add-ins across wholesale charms, sequins and custom assortments.', intro: 'Ocean and floral directions support color-led, seasonal and giftable ranges across several product formats.', themes: ['ocean', 'floral'] },
-  { slug: 'seasonal-and-lifestyle', name: 'Seasonal & Lifestyle Themes', title: 'Seasonal Craft Add-ins: Holiday & Western', description: 'Plan original holiday and western craft assortments for wholesale, private-label and seasonal retail programs.', intro: 'Plan the selling window, palette and generic motif list early. Western is presented as a custom-development direction, not a stock claim.', themes: ['holiday', 'western'] },
+  { slug: 'seasonal-and-lifestyle', name: 'Seasonal & Lifestyle Themes', title: 'Seasonal Craft Add-ins: Holiday & Western', description: 'Plan original holiday and western craft assortments for wholesale, private-label and seasonal retail programs.', intro: 'Plan the selling window, palette and generic motif list early. Western is presented as a custom-development direction, not a stock claim.', themes: ['holiday', 'valentines-day-craft-supplies', 'western'] },
   { slug: 'cute-originals', name: 'Cute Original Themes', title: 'Original Cute Themes: Animals & Generic Kawaii', description: 'Source cute animal and generic kawaii-style craft add-ins made from original, non-branded motifs.', intro: 'Rounded forms, expressions and color can create a friendly range while every design remains original and brand-neutral.', themes: ['cute-animal', 'generic-kawaii'] }
 ];
 
@@ -75,6 +75,35 @@ for (const theme of themes) {
     .map((sku) => issue37SequinsSkuMap[sku] || issue35PolymerSkuMap[sku] || issue33ResinSkuMap[sku] || sku)
     .filter((sku) => sku !== retirement.sku);
 }
+// These codes already use the current catalog numbering.
+const valentineTheme = {
+  slug: 'valentines-day-craft-supplies',
+  cluster: 'seasonal-and-lifestyle',
+  name: "Valentine's Day",
+  h1: "Wholesale Valentine's Day Craft Supplies",
+  title: "Wholesale Valentine's Day Craft Supplies | HAIBUCRAFT",
+  description: 'Compare heart resin flatbacks, polymer clay slices, Valentine slime mixes and confetti by SKU for wholesale kits and seasonal retail packs.',
+  lead: 'Source heart-shaped craft components for Valentine slime releases, decoden assortments, shaker crafts and retail DIY kits. Compare four material families and request a quote by product code.',
+  direction: 'For a slime release, try SLM10060 as a rose, heart and lip mix; its listed pack is 30 g per bag. Use the 5 mm red heart clay slices (YX625) as a small accent, or compare RW26091 for a larger 19 × 16 mm pastel resin focal piece. Keep heart sequins separate when customers need to control sparkle or fill a shaker compartment.',
+  planning: 'Choose a focal piece and an accent before deciding the selling unit. If every kit needs one large heart, specify the count per kit separately from the net weight of the filler. Send the destination and target arrival date with your selected codes so sampling, packing and delivery can be reviewed together.',
+  uses: ['Valentine slime releases', 'Heart-themed decoden kits', 'Shaker craft packs', 'Seasonal retail assortments'],
+  skus: ['SLM10060', 'SLM615', 'YX625', 'YX252', 'RW26091', 'RW1917', 'MA127', 'MA602'],
+  faqs: [
+    ['Which wholesale Valentine craft components fit a kit with one large heart per pack?', 'Start with RW26091 as the larger resin focal piece. List one heart per retail kit as a piece count and specify any smaller clay or sequin filler separately. Approve a sample before ordering.'],
+    ['Can the clay slices and confetti be packed separately?', 'Include each product code and the desired count or net weight per inner bag. HAIBUCRAFT reviews separate packing, MOQ and availability for the selected products by quotation.'],
+    ['How do I order a wholesale Valentine assortment?', 'Send the product codes, quantity per SKU, pack format, destination country and target arrival date. Confirm the sample and any allowed substitutions before approving the order.']
+  ],
+  lastModified: '2026-11-29'
+};
+themes.push(valentineTheme);
+
+const homeFile = path.join(previewRoot, 'index.html');
+const valentineLink = '<a href="/v2-preview/themes/valentines-day-craft-supplies/">Valentine craft supplies</a>';
+const home = await readFile(homeFile, 'utf8');
+const seasonalLinks = /(<div class="seasonal-links" data-seasonal-entry>[\s\S]*?)(<\/div>)/;
+if (!seasonalLinks.test(home)) throw new Error('Missing homepage seasonal links');
+if (!home.includes(valentineLink)) await writeFile(homeFile, home.replace(seasonalLinks, `$1${valentineLink}$2`), 'utf8');
+
 const esc = (value) => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const preview = (productionPath) => `/v2-preview${productionPath}`;
 const crumb = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name,item], index) => ({ '@type':'ListItem', position:index + 1, name, item:`${origin}${item}` })) });
@@ -94,9 +123,9 @@ function upsertRoute(route) {
 
 const themeRoot = path.join(previewRoot, 'themes');
 await mkdir(themeRoot, { recursive: true });
-const libraryBody = `<section class="theme-hero"><div class="container"><div class="breadcrumbs"><a href="/v2-preview/">Home</a> / Themes</div><span class="eyebrow">Original Theme Library</span><h1>Wholesale Craft Themes for Original Product Collections</h1><p>Explore eight buyer-led themes across four clusters. Each page uses generic, non-branded concepts and links to verified catalog products or clearly identified custom development.</p></div></section><section class="section"><div class="container"><div class="cluster-grid">${clusters.map((cluster) => `<article class="cluster-card"><span>Theme cluster</span><h2><a href="${preview(`/themes/${cluster.slug}/`)}">${esc(cluster.name)}</a></h2><p>${esc(cluster.intro)}</p><div>${cluster.themes.map((slug) => { const theme=themes.find((item)=>item.slug===slug); return `<a href="${preview(`/themes/${slug}/`)}">${esc(theme.name)}</a>`; }).join('')}</div></article>`).join('')}</div></div></section><section class="section alt"><div class="container"><div class="section-head"><span class="eyebrow">Search by theme</span><h2>Eight original sourcing directions</h2></div><div class="theme-card-grid">${themes.map(themeCard).join('')}</div></div></section><section class="section"><div class="container"><div class="cta"><div><h2>Need an original theme for your brand?</h2><p>Send the motif direction, intended use, quantity, packaging and destination. Do not submit protected characters or logos.</p></div><a class="btn btn-primary" href="/v2-preview/quote/?source=themes-index">Request a Theme Quote</a></div></div></section>`;
-await writeFile(path.join(themeRoot,'index.html'), pageShell({ title:'Wholesale Craft Themes & Original Add-ins | HAIBUCRAFT', description:'Explore original wholesale fruit, bakery, ocean, floral, holiday, western, cute animal and generic kawaii craft themes.', productionPath:'/themes/', schema:{'@context':'https://schema.org','@graph':[{'@type':'CollectionPage',name:'Wholesale Craft Themes',url:`${origin}/themes/`,dateModified:modified},crumb([['Home','/'],['Themes','/themes/']])]}, body:libraryBody }), 'utf8');
-upsertRoute({ previewPath:'/v2-preview/themes/', productionPath:'/themes/', title:'Wholesale Craft Themes & Original Add-ins | HAIBUCRAFT', description:'Explore original wholesale fruit, bakery, ocean, floral, holiday, western, cute animal and generic kawaii craft themes.', type:'website', index:true, generatedTheme:true, lastModified:modified });
+const libraryBody = `<section class="theme-hero"><div class="container"><div class="breadcrumbs"><a href="/v2-preview/">Home</a> / Themes</div><span class="eyebrow">Original Theme Library</span><h1>Wholesale Craft Themes for Original Product Collections</h1><p>Explore ${themes.length} buyer-led themes across four clusters. Each page uses generic, non-branded concepts and links to verified catalog products or clearly identified custom development.</p></div></section><section class="section"><div class="container"><div class="cluster-grid">${clusters.map((cluster) => `<article class="cluster-card"><span>Theme cluster</span><h2><a href="${preview(`/themes/${cluster.slug}/`)}">${esc(cluster.name)}</a></h2><p>${esc(cluster.intro)}</p><div>${cluster.themes.map((slug) => { const theme=themes.find((item)=>item.slug===slug); return `<a href="${preview(`/themes/${slug}/`)}">${esc(theme.name)}</a>`; }).join('')}</div></article>`).join('')}</div></div></section><section class="section alt"><div class="container"><div class="section-head"><span class="eyebrow">Search by theme</span><h2>Eight original sourcing directions</h2></div><div class="theme-card-grid">${themes.map(themeCard).join('')}</div></div></section><section class="section"><div class="container"><div class="cta"><div><h2>Need an original theme for your brand?</h2><p>Send the motif direction, intended use, quantity, packaging and destination. Do not submit protected characters or logos.</p></div><a class="btn btn-primary" href="/v2-preview/quote/?source=themes-index">Request a Theme Quote</a></div></div></section>`;
+await writeFile(path.join(themeRoot,'index.html'), pageShell({ title:'Wholesale Craft Themes & Original Add-ins | HAIBUCRAFT', description:'Explore original wholesale fruit, bakery, ocean, floral, holiday, Valentine, western, cute animal and generic kawaii craft themes.', productionPath:'/themes/', schema:{'@context':'https://schema.org','@graph':[{'@type':'CollectionPage',name:'Wholesale Craft Themes',url:`${origin}/themes/`,dateModified:modified},crumb([['Home','/'],['Themes','/themes/']])]}, body:libraryBody }), 'utf8');
+upsertRoute({ previewPath:'/v2-preview/themes/', productionPath:'/themes/', title:'Wholesale Craft Themes & Original Add-ins | HAIBUCRAFT', description:'Explore original wholesale fruit, bakery, ocean, floral, holiday, Valentine, western, cute animal and generic kawaii craft themes.', type:'website', index:true, generatedTheme:true, lastModified:modified });
 
 for (const cluster of clusters) {
   const productionPath = `/themes/${cluster.slug}/`;
@@ -137,7 +166,7 @@ for (const [category, slugs] of Object.entries(categoryThemes)) {
   const themeStylesheet = '<link rel="stylesheet" href="/v2-preview/assets/theme-clusters.css">';
   if (!html.includes(themeStylesheet)) html = html.replace('</head>', `${themeStylesheet}</head>`);
   html = html.replace(/<!-- theme-clusters:start -->[\s\S]*?<!-- theme-clusters:end -->/g,'');
-  const links = slugs.map((slug)=>themes.find((theme)=>theme.slug===slug)).map((theme)=>`<a href="${preview(`/themes/${theme.slug}/`)}"><strong>${esc(theme.name)}</strong><span>${esc(theme.description)}</span></a>`).join('');
+  const links = [...slugs, valentineTheme.slug].map((slug)=>themes.find((theme)=>theme.slug===slug)).map((theme)=>`<a href="${preview(`/themes/${theme.slug}/`)}"><strong>${esc(theme.name)}</strong><span>${esc(theme.description)}</span></a>`).join('');
   const section = `<!-- theme-clusters:start --><section class="section alt theme-links-section"><div class="container"><div class="section-head"><span class="eyebrow">Shop by original theme</span><h2>Build a coordinated assortment around buyer search themes.</h2><p>These selective links connect this catalog to relevant, generic and non-branded sourcing directions.</p></div><div class="theme-inline-links">${links}</div><p class="theme-library-link"><a href="/v2-preview/themes/">View all theme clusters →</a></p></div></section><!-- theme-clusters:end -->`;
   const marker = '<section class="section" id="specifications">';
   if (html.includes(marker)) html = html.replace(marker, `${section}${marker}`);

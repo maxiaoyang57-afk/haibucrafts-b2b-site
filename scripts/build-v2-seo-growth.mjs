@@ -139,8 +139,9 @@ const categoryPlans = {
     hubHeading: "Wholesale polymer clay slices and sprinkles for repeatable craft programs.",
     hubId: "buyer-resources",
     hubCopy: "Use this page for polymer clay slices, polymer clay craft slices and bulk sprinkle mixes sold as a repeat-purchase material family. Compare motif, slice size, color mix, mix ratio and pack format before sampling. For slime-brand programs, shortlist several SKUs first, then confirm repeat-order consistency, packing requirements and destination in one sourcing brief; use the Slime Charms or Resin Charms hubs when the buying brief is for finished decorative charms instead.",
-    lastModified: '2026-11-16',
+    lastModified: '2026-11-29',
     resources: [
+      ['/v2-preview/blog/slime-add-ins-sample-test/', 'Slime Add-In Sample Testing Guide'],
       ["/v2-preview/products/polymer-clay-slices/polymer-clay-sprinkles-wholesale/", "Polymer Clay Sprinkles Wholesale"],
       ["/v2-preview/blog/polymer-clay-slice-buying-guide/", "Polymer Clay Slice Buying Guide"],
       ["/v2-preview/blog/keychain-bag-charm-components-sourcing-guide/", "Keychain & Bag Charm Component Sourcing"],
@@ -170,7 +171,7 @@ const categoryPlans = {
     hubHeading: 'Bulk slime charms for slime brands, sensory kits and retail assortments.',
     hubCopy: 'Use this page when the buying intent is decorative charms and add-ins for slime or sensory-kit programs. For flatback resin cabochons selected mainly for decoden, phone cases, hair accessories or other craft decoration, use the Resin Charms catalog instead.',
     hubExtraMarkup: '<p>For a SKU-specific packing example, <a href="/v2-preview/products/slime-charms/slm26529-wholesale-christmas-slime-filler-mix-with-polymer-clay-sprinkles-resin-gingerbread-charms/">review SLM26529 and its confirmed 5 g bag</a>. Compare <a href="/v2-preview/products/slime-charms/slm10093-mermaid-tail-and-candy-stars-mix/">SLM10093 mermaid mix</a>, <a href="/v2-preview/products/slime-charms/slm10094-pink-knife-and-candy-decor-charms/">SLM10094 Halloween mix</a>, <a href="/v2-preview/products/slime-charms/slm10012-sweet-berry-candy-charms/">SLM10012 strawberry mix</a> and <a href="/v2-preview/products/slime-charms/slm717-mini-snack-layout-charms/">SLM717 snack-themed mix</a>. Confirm components, sizes and packing separately for each SKU.</p>',
-    lastModified: '2026-11-16',
+    lastModified: '2026-11-29',
     selectionHeading: 'Compare the contents of a bulk slime charm mix',
     selection: [
       ['Clay slices and focal charms', 'Check which components are included and whether they are packed together or separately. A product photograph does not establish the number of focal charms in each bag.'],
@@ -179,6 +180,7 @@ const categoryPlans = {
       ['Sample and quotation', 'Send the selected SKUs, intended slime base, quantities, packing format and destination. Review appearance and material compatibility on a sample before approving a bulk order.']
     ],
     resources: [
+      ['/v2-preview/blog/slime-add-ins-sample-test/', 'Slime Add-In Sample Testing Guide'],
       ['/v2-preview/products/slime-charms/candy-charms-for-slime/', 'Candy Charms for Slime'],
       ['/v2-preview/products/slime-charms/halloween-slime-charms/', 'Halloween Slime Charms'],
       ['/v2-preview/products/slime-charms/christmas-slime-charms/', 'Christmas Slime Charms'],

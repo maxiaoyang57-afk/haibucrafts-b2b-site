@@ -6,9 +6,9 @@ import path from 'node:path';
 const root=process.cwd();
 const read=(file)=>readFileSync(path.join(root,file),'utf8');
 const clusters=['food-and-treats','nature-inspired','seasonal-and-lifestyle','cute-originals'];
-const themes=['fruit','bakery','ocean','floral','holiday','western','cute-animal','generic-kawaii'];
+const themes=['fruit','bakery','ocean','floral','holiday','valentines-day-craft-supplies','western','cute-animal','generic-kawaii'];
 
-test('theme library publishes four clusters and eight release routes',()=>{
+test('theme library publishes four clusters and nine theme routes',()=>{
   const map=JSON.parse(read('v2-preview/seo-production-map.json'));
   for (const slug of [...clusters,...themes]) {
     assert.ok(map.routes.some((route)=>route.productionPath===`/themes/${slug}/`&&route.index));
@@ -35,4 +35,22 @@ test('sitemap has exact theme URLs with lastmod and no priority hints',()=>{
   }
   assert.match(sitemap,/<lastmod>2026-08-23<\/lastmod>/);
   assert.doesNotMatch(sitemap,/<priority>|<changefreq>/);
+});
+
+test('Valentine wholesale page maps eight exact SKUs across all four active categories', () => {
+  const html = read('themes/valentines-day-craft-supplies/index.html');
+  const catalog = JSON.parse(read('assets/v2/product-catalog.json')).products;
+  const skus = ['SLM10060', 'SLM615', 'YX625', 'YX252', 'RW26091', 'RW1917', 'MA127', 'MA602'];
+  const categories = new Set();
+  for (const sku of skus) {
+    const product = catalog.find(item => item.sku === sku);
+    assert.ok(html.includes(`href="${product.productionPath}"`), sku);
+    categories.add(product.category);
+  }
+  assert.equal(categories.size, 4);
+  for (const file of ['index.html', 'products/resin-charms-for-slime/index.html',
+    'products/polymer-clay-slices-wholesale/index.html', 'products/slime-charms-wholesale/index.html',
+    'products/sequins-glitter-confetti/index.html', 'themes/seasonal-and-lifestyle/index.html', 'llms.txt']) {
+    assert.ok(read(file).includes('/themes/valentines-day-craft-supplies/'), file);
+  }
 });

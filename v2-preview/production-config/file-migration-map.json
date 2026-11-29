@@ -8401,6 +8401,13 @@
       "generatedProduct": true
     },
     {
+      "source": "v2-preview/blog/slime-add-ins-sample-test/index.html",
+      "destination": "blog/slime-add-ins-sample-test/index.html",
+      "action": "create",
+      "productionPath": "/blog/slime-add-ins-sample-test/",
+      "generatedBlog": true
+    },
+    {
       "source": "v2-preview/blog/ocean-phone-case-charm-video/index.html",
       "destination": "blog/ocean-phone-case-charm-video/index.html",
       "action": "create",
@@ -8697,6 +8704,13 @@
       "destination": "products/decorative-craft-accessories/index.html",
       "action": "create",
       "productionPath": "/products/decorative-craft-accessories/"
+    },
+    {
+      "source": "v2-preview/themes/valentines-day-craft-supplies/index.html",
+      "destination": "themes/valentines-day-craft-supplies/index.html",
+      "action": "create",
+      "productionPath": "/themes/valentines-day-craft-supplies/",
+      "generatedTheme": true
     }
   ],
   "sharedAssets": [

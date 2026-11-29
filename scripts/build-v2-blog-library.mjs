@@ -8,6 +8,7 @@ import { keychainComponentsArticle } from './content/keychain-components.mjs';
 import { strawberryBuyingArticle } from './content/strawberry-slices.mjs';
 import { photoSourcingArticle } from './content/photo-sourcing.mjs';
 import { phoneCaseResinCharmsArticle } from './content/phone-case-resin-charms.mjs';
+import { slimeAddInSamplingArticle } from './content/slime-add-in-sampling.mjs';
 import { oceanPhoneCaseArticle } from './content/ocean-phone-case-video.mjs';
 
 const root = process.cwd();
@@ -18,6 +19,7 @@ const migrationMapPath = path.join(previewRoot, 'production-config', 'file-migra
 const sitemapPath = path.join(previewRoot, 'production-config', 'sitemap.xml');
 
 const articles = [
+  slimeAddInSamplingArticle,
   oceanPhoneCaseArticle,
   phoneCaseResinCharmsArticle,
   keychainComponentsArticle,

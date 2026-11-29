@@ -31,7 +31,7 @@
       "description": "Wholesale slime charms for slime brands, DIY kits and retail assortments. Compare candy, fruit, ocean and seasonal designs; request packing, MOQ and quote.",
       "type": "website",
       "index": true,
-      "lastModified": "2026-11-16"
+      "lastModified": "2026-11-29"
     },
     {
       "previewPath": "/v2-preview/products/slime-charms/candy-charms-for-slime/",
@@ -50,17 +50,17 @@
       "description": "Buy polymer clay slices wholesale and bulk sprinkles for slime, shakers and DIY kits. Compare motifs, mix ratios and packing; request a SKU-based quote.",
       "type": "website",
       "index": true,
-      "lastModified": "2026-11-16"
+      "lastModified": "2026-11-29"
     },
     {
       "previewPath": "/v2-preview/products/polymer-clay-slices/polymer-clay-sprinkles-wholesale/",
       "productionPath": "/products/polymer-clay-slices-wholesale/polymer-clay-sprinkles-wholesale/",
-      "title": "Polymer Clay Sprinkles Wholesale | HAIBUCRAFT",
-      "description": "Wholesale polymer clay sprinkles for slime, shakers, nail art and DIY kits. Compare candy, fruit and seasonal mixes; request SKU-based packing and MOQ.",
+      "title": "Bulk Polymer Clay Sprinkles for Slime & Crafts | HAIBUCRAFT",
+      "description": "Compare 10 bulk polymer clay sprinkle SKUs for slime, shakers and DIY kits. Find candy, fruit and seasonal motifs, then confirm size and pack weight by SKU.",
       "type": "website",
       "index": true,
       "generatedCollection": true,
-      "lastModified": "2026-10-28"
+      "lastModified": "2026-11-29"
     },
     {
       "previewPath": "/v2-preview/products/resin-charms/",
@@ -146,7 +146,7 @@
       "description": "Read practical HAIBUCRAFT guides about wholesale product briefs, sample approval, packaging, quality checkpoints and custom sourcing.",
       "type": "website",
       "index": true,
-      "lastModified": "2026-11-28"
+      "lastModified": "2026-11-29"
     },
     {
       "previewPath": "/v2-preview/products/polymer-clay-slices/yx053-dragon-fruit-polymer-clay-slices-for-bulk-craft-sourcing-yx053/",
@@ -12023,6 +12023,16 @@
       "archivedCatalogReference": true
     },
     {
+      "previewPath": "/v2-preview/blog/slime-add-ins-sample-test/",
+      "productionPath": "/blog/slime-add-ins-sample-test/",
+      "title": "How to Test Slime Charms & Clay Sprinkles Before Buying Bulk | HAIBU",
+      "description": "Compare ten real slime charm and polymer clay sprinkle references. Use a repeatable sample check to choose focal charms, filler and quantities for a bulk order.",
+      "type": "article",
+      "index": true,
+      "lastModified": "2026-11-29",
+      "generatedBlog": true
+    },
+    {
       "previewPath": "/v2-preview/blog/ocean-phone-case-charm-video/",
       "productionPath": "/blog/ocean-phone-case-charm-video/",
       "title": "Ocean Phone Case Video: Resin Charms & Clay | HAIBUCRAFT",
@@ -12109,10 +12119,10 @@
       "previewPath": "/v2-preview/blog/craft-supply-piece-count-net-weight/",
       "productionPath": "/blog/craft-supply-piece-count-net-weight/",
       "title": "Craft Supply Piece Count vs Net Weight | HAIBUCRAFT",
-      "description": "Separate pieces, net weight, bag count and carton totals in a craft-supply order. Use clear units, suitable quantity checks and a simple receiving record.",
+      "description": "Separate pieces, net weight, bag count and carton totals in a craft-supply order. Compare real resin, polymer clay and slime pack examples before ordering.",
       "type": "article",
       "index": true,
-      "lastModified": "2026-10-17",
+      "lastModified": "2026-11-29",
       "generatedBlog": true
     },
     {
@@ -12297,7 +12307,7 @@
       "previewPath": "/v2-preview/themes/",
       "productionPath": "/themes/",
       "title": "Wholesale Craft Themes & Original Add-ins | HAIBUCRAFT",
-      "description": "Explore original wholesale fruit, bakery, ocean, floral, holiday, western, cute animal and generic kawaii craft themes.",
+      "description": "Explore original wholesale fruit, bakery, ocean, floral, holiday, Valentine, western, cute animal and generic kawaii craft themes.",
       "type": "website",
       "index": true,
       "generatedTheme": true,
@@ -12451,6 +12461,16 @@
       "index": false,
       "lastModified": "2026-10-31",
       "archivedCatalogReference": true
+    },
+    {
+      "previewPath": "/v2-preview/themes/valentines-day-craft-supplies/",
+      "productionPath": "/themes/valentines-day-craft-supplies/",
+      "title": "Wholesale Valentine's Day Craft Supplies | HAIBUCRAFT",
+      "description": "Compare heart resin flatbacks, polymer clay slices, Valentine slime mixes and confetti by SKU for wholesale kits and seasonal retail packs.",
+      "type": "website",
+      "index": true,
+      "generatedTheme": true,
+      "lastModified": "2026-11-29"
     }
   ],
   "redirects": [

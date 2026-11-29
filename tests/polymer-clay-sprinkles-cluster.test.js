@@ -12,7 +12,7 @@ const skus = ['YX3318','YX3603','YX4002','YX4010','YX4012','YX4019','YX4138','YX
 test('polymer clay sprinkles collection is indexable in production and noindex in preview', async () => {
   const live = await readFile(path.join(root, production), 'utf8');
   const prev = await readFile(path.join(root, preview), 'utf8');
-  assert.match(live, /<title>Polymer Clay Sprinkles Wholesale \| HAIBUCRAFT<\/title>/);
+  assert.match(live, /<title>Bulk Polymer Clay Sprinkles for Slime (?:&|&amp;) Crafts \| HAIBUCRAFT<\/title>/);
   assert.match(live, /<h1>Polymer Clay Sprinkles Wholesale<\/h1>/);
   assert.ok(live.includes(`<link rel="canonical" href="${canonical}">`));
   assert.ok(!live.includes('noindex,nofollow'));
@@ -51,12 +51,12 @@ test('SEO map sitemap and AI discovery expose the sprinkles collection', async (
   const map=JSON.parse(await readFile(path.join(root,'v2-preview','seo-production-map.json'),'utf8'));
   const route=map.routes.find(row=>row.productionPath==='/products/polymer-clay-slices-wholesale/polymer-clay-sprinkles-wholesale/');
   assert.ok(route);
-  assert.equal(route.title,'Polymer Clay Sprinkles Wholesale | HAIBUCRAFT');
-  assert.equal(route.lastModified,'2026-10-28');
+  assert.equal(route.title,'Bulk Polymer Clay Sprinkles for Slime & Crafts | HAIBUCRAFT');
+  assert.equal(route.lastModified,'2026-11-29');
 
   for(const relative of ['sitemap.xml',path.join('v2-preview','production-config','sitemap.xml')]){
     const xml=await readFile(path.join(root,relative),'utf8');
-    assert.ok(xml.includes(`<loc>${canonical}</loc><lastmod>2026-10-28</lastmod>`));
+    assert.ok(xml.includes(`<loc>${canonical}</loc><lastmod>2026-11-29</lastmod>`));
   }
   for(const relative of ['llms.txt',path.join('v2-preview','production-config','llms.txt')]){
     const txt=await readFile(path.join(root,relative),'utf8');

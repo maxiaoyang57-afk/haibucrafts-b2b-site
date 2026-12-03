@@ -634,6 +634,29 @@ const syncDirectoryCounts = async () => {
   await writeFile(directoryPath, directoryHtml, 'utf8');
 };
 
+const orderingQuestions = {
+  "RW1917": {
+    "question": "How many bags cover my kit order?",
+    "selection": "Ten reference bags of 100 pieces give 1,000 mixed flatbacks. If each kit needs a particular dessert, ask for the count per motif and approve the layout against a sample. Request loose-bag and sorted-kit prices separately.",
+    "delivery": "Give the kit count, delivery postal code and required arrival date. Ask when sorting and packing can finish, then request freight and transit time for that shipment."
+  },
+  "YX3194": {
+    "question": "How do I price rainbow cloud sprinkles per kit?",
+    "selection": "For a trial fill of 5 g per kit, one 1,000 g reference bag covers 200 fills before handling loss. Weigh your own fill and sample the cloud sizes and color balance. Ask for the price per kilogram and any charge to portion the mix.",
+    "delivery": "For a delivered estimate, send total net kilograms, bag count and destination postal code. Ask for carton gross weight, dispatch after sample approval and estimated arrival."
+  },
+  "SLM10008": {
+    "question": "How do I quote individual pastel flower sachets?",
+    "selection": "For 250 kits with a 10 g sachet each, request 250 filled sachets totaling 2.5 kg net. The 10 g format is a quotation request. Approve the flower assortment against a sample and ask for the MOQ and unit price for that bag size.",
+    "delivery": "Include the ship-to postal code and kit release date. Ask for separate estimates for sample delivery, filling after approval and bulk transit so you can set the approval deadline."
+  },
+  "MA084": {
+    "question": "Will these hollow stars fit my shaker kit?",
+    "selection": "Request the outer star width and a sample of the holographic finish. Test the stars in the actual cavity, weigh one satisfactory fill and multiply by the kit count. Use that net weight to request bulk and portioned prices.",
+    "delivery": "Give the delivery postal code, required arrival date and pack preference. Ask for available bag weights, MOQ, carton gross weight, freight and the estimated dispatch and arrival dates."
+  }
+};
+
 await syncDirectoryCounts();
 
 for (const category of categories) {
@@ -722,6 +745,7 @@ for (const category of categories) {
       landing_page: product.previewPath
     });
     const quoteHref = `/v2-preview/quote/?${quoteParams.toString().replaceAll('&', '&amp;')}`;
+    const ordering = orderingQuestions[product.sku];
     const packingDecision = product.purchasing?.packingUnit || (product.packingOptions.length ? product.packingOptions.join(' / ') : 'Confirm by quotation');
     const quoteWeightMarkup = product.purchasing?.quotePackWeightsGrams.length
       ? `<h3>Request a bag weight</h3><div class="actions">${product.purchasing.quotePackWeightsGrams.map((grams) => `<a class="btn btn-light" href="${quoteHref}&amp;packaging=${grams}%20g%2Fbag">Ask about ${grams} g/bag</a>`).join('')}</div>`
@@ -861,7 +885,14 @@ ${galleryStylesheet}  <script type="application/ld+json">${structuredData}</scri
       </div>
     </section>
 
-    ${buyerFit ? `${buyerFit}\n    ` : ''}${productInformationSection}
+    ${buyerFit ? `${buyerFit}\n    ` : ''}${productInformationSection}${ordering ? `
+    <section class="section"><div class="container">
+      <h2>${escapeHtml(ordering.question)}</h2>
+      <p>${escapeHtml(ordering.selection)}</p>
+      <h3>What should I include for a delivery estimate?</h3>
+      <p>${escapeHtml(ordering.delivery)}</p>
+      <a href="${quoteHref}">Request a quote for ${escapeHtml(product.sku)}</a>
+    </div></section>` : ''}
 
     <section class="section">
       <div class="container split">

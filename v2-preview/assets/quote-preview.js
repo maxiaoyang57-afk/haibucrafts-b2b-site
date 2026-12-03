@@ -93,6 +93,10 @@
   };
 
   if (!quoteListMode) {
+    const destination = value('destination');
+    if (['United States', 'Australia', 'Canada', 'United Kingdom'].includes(destination)) {
+      setInitialPrefill('country', destination);
+    }
     setInitialPrefill('sku', productCode);
     setInitialPrefill('product', productName);
     if (/^(5|10|20|30|50) g\/bag$/.test(value('packaging'))) setInitialPrefill('packaging', value('packaging'));

@@ -638,22 +638,30 @@ const orderingQuestions = {
   "RW1917": {
     "question": "How many bags cover my kit order?",
     "selection": "Ten reference bags of 100 pieces give 1,000 mixed flatbacks. If each kit needs a particular dessert, ask for the count per motif and approve the layout against a sample. Request loose-bag and sorted-kit prices separately.",
-    "delivery": "Give the kit count, delivery postal code and required arrival date. Ask when sorting and packing can finish, then request freight and transit time for that shipment."
+    "delivery": "For a US craft kit order, give the ship-to city, state and ZIP code. Ten 100-piece bags provide 1,000 mixed flatbacks before sorting. Ask for separate figures for the pieces, motif sorting, kit packing and freight. Divide the comparable quote total by the number of complete kits you can assemble. Ask which charges are payable on arrival and whether the estimated arrival meets your kit assembly date.",
+    "country": "United States",
+    "deliveryQuestion": "How do I get a US delivery quote for bulk dessert flatback charms?"
   },
   "YX3194": {
     "question": "How do I price rainbow cloud sprinkles per kit?",
     "selection": "For a trial fill of 5 g per kit, one 1,000 g reference bag covers 200 fills before handling loss. Weigh your own fill and sample the cloud sizes and color balance. Ask for the price per kilogram and any charge to portion the mix.",
-    "delivery": "For a delivered estimate, send total net kilograms, bag count and destination postal code. Ask for carton gross weight, dispatch after sample approval and estimated arrival."
+    "delivery": "Specify decorative polymer clay, the Australian suburb, state and postcode, and the net kilograms required. YX3194 has a 1 kg reference bag. Request goods and freight as separate amounts in the same currency, with carton dimensions, gross weight and any destination charges identified. Divide the quoted total by the net kilograms of clay. Request estimated dispatch and arrival for the bulk bags or the portioned packs you selected.",
+    "country": "Australia",
+    "deliveryQuestion": "How do I compare delivered prices to Australia for bulk polymer clay sprinkles for craft kits?"
   },
   "SLM10008": {
     "question": "How do I quote individual pastel flower sachets?",
     "selection": "For 250 kits with a 10 g sachet each, request 250 filled sachets totaling 2.5 kg net. The 10 g format is a quotation request. Approve the flower assortment against a sample and ask for the MOQ and unit price for that bag size.",
-    "delivery": "Include the ship-to postal code and kit release date. Ask for separate estimates for sample delivery, filling after approval and bulk transit so you can set the approval deadline."
+    "delivery": "Send your Canadian city, province and postal code with the proposed sachet weight and number of kits. Ask for sample availability, sample freight and expected arrival first. Keep a photo and weight of the approved assortment. Request a separate bulk quote showing filling time after approval, bulk dispatch, freight, carrier transit and any charges due at delivery. Give the date your Canadian packing team needs the sachets on hand.",
+    "country": "Canada",
+    "deliveryQuestion": "Can I approve a pastel flower slime charm sample before bulk delivery to Canada?"
   },
   "MA084": {
     "question": "Will these hollow stars fit my shaker kit?",
     "selection": "Request the outer star width and a sample of the holographic finish. Test the stars in the actual cavity, weigh one satisfactory fill and multiply by the kit count. Use that net weight to request bulk and portioned prices.",
-    "delivery": "Give the delivery postal code, required arrival date and pack preference. Ask for available bag weights, MOQ, carton gross weight, freight and the estimated dispatch and arrival dates."
+    "delivery": "For a UK shaker kit, request a sample of MA084 to check star width against the fill opening. Weigh an approved fill and multiply by the kit count for the required net weight. Send the delivery town, UK postcode and packing deadline. Ask for bulk and portioned bag prices, carton dimensions and gross weight, freight to that postcode, and which destination charges are included. Request the estimated arrival for each packing option.",
+    "country": "United Kingdom",
+    "deliveryQuestion": "What do I need for a UK delivery estimate for bulk hollow star confetti?"
   }
 };
 
@@ -889,9 +897,9 @@ ${galleryStylesheet}  <script type="application/ld+json">${structuredData}</scri
     <section class="section"><div class="container">
       <h2>${escapeHtml(ordering.question)}</h2>
       <p>${escapeHtml(ordering.selection)}</p>
-      <h3>What should I include for a delivery estimate?</h3>
+      <h3 id="delivery-quote">${escapeHtml(ordering.deliveryQuestion)}</h3>
       <p>${escapeHtml(ordering.delivery)}</p>
-      <a href="${quoteHref}">Request a quote for ${escapeHtml(product.sku)}</a>
+      <a href="${quoteHref}&amp;destination=${encodeURIComponent(ordering.country)}">Request a delivery quote for ${escapeHtml(product.sku)} to ${escapeHtml(ordering.country)}</a>
     </div></section>` : ''}
 
     <section class="section">

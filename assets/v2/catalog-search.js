@@ -13,6 +13,12 @@
     .replace(/\bflat[\s-]*backs?\b/g, 'flatback')
     .replace(/\bcabochons\b/g, 'cabochon')
     .replace(/\bkey[\s-]*chains?\b/g, 'keychain');
+  function skuAliases(sku) {
+    const prefix = sku.match(/^[a-z]+/i)?.[0] || '';
+    return sku.toLowerCase().split('/').map(code =>
+      /^\d+$/.test(code) ? prefix.toLowerCase() + code : code
+    );
+  }
   function setMoreVisible(visible) {
     more.hidden = !visible;
     more.style.display = visible ? '' : 'none';
@@ -51,8 +57,12 @@
     try {
       const products = await load(); if (current !== revision) return;
       const terms = normalizeSearch(q).split(/\s+/);
-      matches = products.filter(p => terms.every(t => normalizeSearch(`${p.sku} ${p.title} ${p.categoryLabel} ${p.type} ${facts[p.sku] || ''}`).includes(t)));
-      matches.sort((a,b) => Number(b.sku.toLowerCase() === q) - Number(a.sku.toLowerCase() === q));
+      matches = products.filter(p => {
+        const text = normalizeSearch(`${p.sku} ${skuAliases(p.sku).join(' ')} ${p.title} ${p.categoryLabel} ${p.type} ${facts[p.sku] || ''}`);
+        return terms.every(term => text.includes(term));
+      });
+      const rank = p => p.sku.toLowerCase() === q ? 2 : Number(skuAliases(p.sku).includes(q));
+      matches.sort((a, b) => rank(b) - rank(a));
       shown = 0; activeQuery = q;
       if (!matches.length) { status.textContent = 'No matching products found. Try another name, use, material or code.'; help.hidden = false; return; }
       show();

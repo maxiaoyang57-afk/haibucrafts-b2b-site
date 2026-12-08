@@ -25,8 +25,11 @@ const xml = (value) => String(value)
 const urls = seoMap.routes.filter((route) => route.index).map((route) => {
   const product = productByPath.get(route.productionPath);
   const lastModified = route.lastModified || (product ? catalog.generatedAt : defaultLastModified);
+  const imageTitle = product && (product.title.toLowerCase().endsWith(' ' + product.sku.toLowerCase())
+    ? product.title
+    : `${product.title} ${product.sku}`);
   const image = product
-    ? `\n    <image:image><image:loc>${xml(`${seoMap.site.origin}${product.image}`)}</image:loc><image:title>${xml(`${product.title} ${product.sku}`)}</image:title></image:image>`
+    ? `\n    <image:image><image:loc>${xml(`${seoMap.site.origin}${product.image}`)}</image:loc><image:title>${xml(imageTitle)}</image:title></image:image>`
     : '';
   const video = route.video
     ? `\n    <video:video><video:thumbnail_loc>${xml(route.video.thumbnailUrl)}</video:thumbnail_loc><video:title>${xml(route.video.name)}</video:title><video:description>${xml(route.video.description)}</video:description><video:content_loc>${xml(route.video.contentUrl)}</video:content_loc><video:publication_date>${xml(route.video.uploadDate)}</video:publication_date></video:video>`

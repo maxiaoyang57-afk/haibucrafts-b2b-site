@@ -9,6 +9,9 @@ test('global search finds products by code, material and use and preserves produ
   await expect(cards.first()).toContainText('SLM26529');
   await expect(cards.first()).toHaveAttribute('href', /slm26529/);
   await expect(page.locator('#catalog-search-more')).toBeHidden();
+  await box.fill('RW285');
+  await expect(cards.first()).toContainText('RW337/285');
+  await expect(cards.first()).toHaveAttribute('href', /rw337-285/);
   await box.fill('resin');
   await expect(cards.first()).toBeVisible();
   await expect(status).toContainText('matching products');

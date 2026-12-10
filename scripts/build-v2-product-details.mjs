@@ -636,18 +636,24 @@ const syncDirectoryCounts = async () => {
 
 const orderingQuestions = {
   "RW1917": {
-    "question": "How many bags cover my kit order?",
-    "selection": "Ten reference bags of 100 pieces give 1,000 mixed flatbacks. If each kit needs a particular dessert, ask for the count per motif and approve the layout against a sample. Request loose-bag and sorted-kit prices separately.",
+    "reviewedOn": "2026-12-10",
+    "question": "How many bags of dessert resin flatbacks do I need for 250 four-piece kits?",
+    "selection": "Four pieces per kit × 250 kits = 1,000 flatbacks, or ten 100-piece bags by total count. If each kit needs four distinct desserts, list the four motifs and request 250 of each. Extra mixed bags cannot guarantee the missing motif. Ask for a sorted quote alongside the standard mixed-bag quote.",
     "delivery": "For a US craft kit order, give the ship-to city, state and ZIP code. Ten 100-piece bags provide 1,000 mixed flatbacks before sorting. Ask for separate figures for the pieces, motif sorting, kit packing and freight. Divide the comparable quote total by the number of complete kits you can assemble. Ask which charges are payable on arrival and whether the estimated arrival meets your kit assembly date.",
     "country": "United States",
-    "deliveryQuestion": "How do I get a US delivery quote for bulk dessert flatback charms?"
+    "deliveryQuestion": "How do I get a US delivery quote for bulk dessert flatback charms?",
+    "sampleQuestion": "What should I check on a dessert flatback sample?",
+    "sampleAnswer": "RW1917 is a no-hole resin assortment with a listed size range of 20–30 mm. Ask for front, side and back views beside a millimetre ruler. Check the widest pieces against your kit compartments and the flat back against the surface you plan to use. Confirm the motif breakdown for your order against the sample."
   },
   "YX3194": {
-    "question": "How do I price rainbow cloud sprinkles per kit?",
-    "selection": "For a trial fill of 5 g per kit, one 1,000 g reference bag covers 200 fills before handling loss. Weigh your own fill and sample the cloud sizes and color balance. Ask for the price per kilogram and any charge to portion the mix.",
+    "reviewedOn": "2026-12-10",
+    "question": "How much rainbow and cloud polymer clay mix will fill 200 slime kits?",
+    "selection": "At a planned 5 g per kit, 200 kits use 1,000 g before handling loss. That equals one 1 kg reference bag of YX3194. Tare an empty pouch, weigh a trial portion and check its appearance in your kit. Measure losses in your own packing trial before ordering extra material.",
     "delivery": "Specify decorative polymer clay, the Australian suburb, state and postcode, and the net kilograms required. YX3194 has a 1 kg reference bag. Request goods and freight as separate amounts in the same currency, with carton dimensions, gross weight and any destination charges identified. Divide the quoted total by the net kilograms of clay. Request estimated dispatch and arrival for the bulk bags or the portioned packs you selected.",
     "country": "Australia",
-    "deliveryQuestion": "How do I compare delivered prices to Australia for bulk polymer clay sprinkles for craft kits?"
+    "deliveryQuestion": "How do I compare delivered prices to Australia for bulk polymer clay sprinkles for craft kits?",
+    "sampleQuestion": "Can I compare loose clay sprinkles with 200 filled pouches?",
+    "sampleAnswer": "Ask for two quotes for the same rainbow-and-cloud mix: loose material by the kilogram and, if available, 200 pouches at 5 g net each. Specify pouch dimensions and any label requirements. Request a sample showing the rainbow and cloud slices beside a millimetre ruler, including an edge view for thickness. Approve the colour and motif mix before packing."
   },
   "SLM10008": {
     "question": "How do I quote individual pastel flower sachets?",
@@ -657,11 +663,14 @@ const orderingQuestions = {
     "deliveryQuestion": "Can I approve a pastel flower slime charm sample before bulk delivery to Canada?"
   },
   "MA084": {
-    "question": "Will these hollow stars fit my shaker kit?",
-    "selection": "Request the outer star width and a sample of the holographic finish. Test the stars in the actual cavity, weigh one satisfactory fill and multiply by the kit count. Use that net weight to request bulk and portioned prices.",
+    "reviewedOn": "2026-12-10",
+    "question": "Will hollow star sequins pass through my shaker kit opening?",
+    "selection": "For MA084, request the maximum outside width across the star tips. Measure the narrowest clear opening in your shaker. For a slot, record both its length and width. Try several stars in the actual opening before ordering. Check that the points pass freely and that the stars still move once the shaker is sealed.",
     "delivery": "For a UK shaker kit, request a sample of MA084 to check star width against the fill opening. Weigh an approved fill and multiply by the kit count for the required net weight. Send the delivery town, UK postcode and packing deadline. Ask for bulk and portioned bag prices, carton dimensions and gross weight, freight to that postcode, and which destination charges are included. Request the estimated arrival for each packing option.",
     "country": "United Kingdom",
-    "deliveryQuestion": "What do I need for a UK delivery estimate for bulk hollow star confetti?"
+    "deliveryQuestion": "What do I need for a UK delivery estimate for bulk hollow star confetti?",
+    "sampleQuestion": "How much hollow star confetti should I order for 500 kits?",
+    "sampleAnswer": "Tare an empty container, weigh the stars used in one approved sample and multiply the net grams by 500. For example, a trial fill of 2 g would require 1,000 g before handling loss. Use your measured fill weight when requesting loose or portioned packing. The example does not specify the weight of a star or the standard pack."
   }
 };
 
@@ -754,6 +763,9 @@ for (const category of categories) {
     });
     const quoteHref = `/v2-preview/quote/?${quoteParams.toString().replaceAll('&', '&amp;')}`;
     const ordering = orderingQuestions[product.sku];
+    if (ordering?.reviewedOn && ordering.reviewedOn > product.lastModified) {
+      product.lastModified = ordering.reviewedOn;
+    }
     const packingDecision = product.purchasing?.packingUnit || (product.packingOptions.length ? product.packingOptions.join(' / ') : 'Confirm by quotation');
     const quoteWeightMarkup = product.purchasing?.quotePackWeightsGrams.length
       ? `<h3>Request a bag weight</h3><div class="actions">${product.purchasing.quotePackWeightsGrams.map((grams) => `<a class="btn btn-light" href="${quoteHref}&amp;packaging=${grams}%20g%2Fbag">Ask about ${grams} g/bag</a>`).join('')}</div>`
@@ -895,8 +907,10 @@ ${galleryStylesheet}  <script type="application/ld+json">${structuredData}</scri
 
     ${buyerFit ? `${buyerFit}\n    ` : ''}${productInformationSection}${ordering ? `
     <section class="section"><div class="container">
-      <h2>${escapeHtml(ordering.question)}</h2>
-      <p>${escapeHtml(ordering.selection)}</p>
+      <h2${ordering.sampleQuestion ? ' id="kit-planning"' : ''}>${escapeHtml(ordering.question)}</h2>
+      <p>${escapeHtml(ordering.selection)}</p>${ordering.sampleQuestion ? `
+      <h3>${escapeHtml(ordering.sampleQuestion)}</h3>
+      <p>${escapeHtml(ordering.sampleAnswer)}</p>` : ''}
       <h3 id="delivery-quote">${escapeHtml(ordering.deliveryQuestion)}</h3>
       <p>${escapeHtml(ordering.delivery)}</p>
       <a href="${quoteHref}&amp;destination=${encodeURIComponent(ordering.country)}">Request a delivery quote for ${escapeHtml(product.sku)} to ${escapeHtml(ordering.country)}</a>

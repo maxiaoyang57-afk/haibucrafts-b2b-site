@@ -643,7 +643,7 @@ const orderingQuestions = {
     "country": "United States",
     "deliveryQuestion": "How do I get a US delivery quote for bulk dessert flatback charms?",
     "sampleQuestion": "What should I check on a dessert flatback sample?",
-    "sampleAnswer": "RW1917 is a mix of flat-backed resin cake, doughnut, lollipop and frozen-dessert shapes without threading holes. The listed size range is 20–30 mm across the assortment, and each mixed bag contains 100 pieces. Ask for front, side and back views beside a millimetre ruler. Check the widest pieces against your kit compartments and the flat back against the surface you plan to use. Confirm the motif breakdown for your order against the sample."
+    "sampleAnswer": "RW1917 contains flat-backed resin dessert pieces without threading holes. Motifs include cakes, doughnuts and lollipops. The listed size range is 20–30 mm across the assortment, and each mixed bag contains 100 pieces. Ask for front, side and back views beside a millimetre ruler. Check the widest pieces against your kit compartments and the flat back against the surface you plan to use. Confirm the motif breakdown for your order against the sample."
   },
   "YX3194": {
     "reviewedOn": "2026-12-11",

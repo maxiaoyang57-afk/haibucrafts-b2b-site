@@ -208,7 +208,9 @@
 
   const backTop = document.querySelector('.back-top');
   if (backTop) {
-    const update = () => backTop.classList.toggle('show', window.scrollY > 500);
+    const phoneLayout = window.matchMedia('(max-width: 680px)');
+    const update = () => backTop.classList.toggle('show', window.scrollY > (phoneLayout.matches ? 500 : 0));
+    phoneLayout.addEventListener?.('change', update);
     window.addEventListener('scroll', update, { passive: true });
     update();
     backTop.addEventListener('click', () => {

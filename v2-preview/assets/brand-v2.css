@@ -753,3 +753,29 @@ body .analytics-consent .btn { min-height: 44px; padding: 10px 14px; font-size: 
   body .analytics-consent-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body .analytics-consent .btn { width: 100%; padding: 8px 10px; }
 }
+
+/* Leave the controls a stable gutter beside reviews and inquiry fields.
+   Never resize either section in response to scroll. */
+@media (min-width: 681px) {
+  .buyer-feedback--haibu > .container,
+  .inquiry-page-native .quote-shell {
+    --control-gutter: max(252px, calc(230px + env(safe-area-inset-right)));
+    --page-gutter: max(20px, calc((100% - var(--max)) / 2));
+    width: auto;
+    margin-inline: var(--page-gutter) max(var(--page-gutter), var(--control-gutter));
+  }
+  .inquiry-page-native .quote-shell { --max: 980px; }
+}
+@media (min-width: 681px) and (max-width: 1180px) {
+  .buyer-feedback--haibu > .container,
+  .inquiry-page-native .quote-shell {
+    --control-gutter: max(98px, calc(76px + env(safe-area-inset-right)));
+  }
+  body:is([data-page="site-v2-home"], .inquiry-page-native) .whatsapp-float {
+    width: 62px;
+    min-height: 62px;
+    padding: 7px;
+    gap: 0;
+  }
+  body:is([data-page="site-v2-home"], .inquiry-page-native) .whatsapp-float .wa-copy { display: none; }
+}

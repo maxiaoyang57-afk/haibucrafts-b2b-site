@@ -84,6 +84,44 @@
     const field = form.elements.namedItem(name);
     if (field && !field.value) setValue(name, nextValue);
   };
+  // Keep shipping notes in the current tab, never in tracking URLs.
+  const seasonalKey = 'haibu_seasonal_v1';
+  let seasonalDraft = null;
+  if (quoteListMode) {
+    window.HAIBU_QUOTE_LIST_READY?.then(async list => {
+      if (!list || !await list.ready) return;
+      const draft = JSON.parse(sessionStorage.getItem(seasonalKey) || 'null');
+      if (!draft || !Array.isArray(draft.lines)) return;
+      const selected = new Set(list.getItems().map(item => item.sku));
+      const matching = draft.lines.filter(line => selected.has(line.sku));
+      if (!matching.length) return;
+      seasonalDraft = draft;
+      // Do not change defaultValue: a successful submission must clear these fields.
+      const fill = (key, value) => {
+        const input = form.elements.namedItem(key);
+        if (input && !input.value && typeof value === 'string') input.value = value;
+      };
+      fill('country', draft.country);
+      fill('target_delivery_date', draft.arrival);
+      const originalLines = matching.filter(line => line.date).map(line => ({
+        sku: line.sku, text: line.sku + ' (' + line.theme + ') target arrival: ' + line.date
+      }));
+      const message = form.elements.namedItem('message');
+      if (!message || message.value) return;
+      fill('message', [
+        'Please quote my seasonal selection and confirm MOQ, packing and delivery.',
+        ...originalLines.map(line => line.text),
+        draft.notes
+      ].filter(Boolean).join('\n'));
+      // Remove generated date rows for deleted products without overwriting buyer edits.
+      form.addEventListener('haibu:quote-items', event => {
+        if (!seasonalDraft) return;
+        const removed = originalLines.filter(line => !event.detail.includes(line.sku));
+        if (!removed.length) return;
+        message.value = message.value.split('\n').filter(text => !removed.some(line => line.text === text)).join('\n');
+      });
+    }).catch(() => { /* Standard quote entry remains available without tab storage. */ });
+  }
   const applyQuoteAttribution = () => {
     Object.entries(inquiryAttribution).forEach(([name, nextValue]) => setValue(name, nextValue));
     if (form.dataset) {
@@ -440,6 +478,10 @@
         }
       } catch { /* Analytics must not turn an accepted inquiry into a failure. */ }
       form.reset();
+      if (seasonalDraft) {
+        try { sessionStorage.removeItem(seasonalKey); } catch { /* Already delivered. */ }
+        seasonalDraft = null;
+      }
       if (quoteList && quoteItems.length) {
         try { quoteList.complete(quoteItems); } catch { /* Delivery already succeeded; never invite an accidental duplicate retry. */ }
       }

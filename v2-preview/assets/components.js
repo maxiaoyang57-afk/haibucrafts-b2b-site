@@ -432,15 +432,21 @@
   const protectedContent = [quoteForm, heroActions].filter(Boolean);
   if (whatsappFloat && protectedContent.length && 'IntersectionObserver' in window) {
     const visibleContent = new Set();
+    // Only phone layouts need to hide contact while the form or hero actions are in view.
+    const phoneLayout = window.matchMedia('(max-width: 680px)');
+    const updateContact = () => {
+      const avoidContent = phoneLayout.matches && visibleContent.size > 0;
+      whatsappFloat.classList.toggle('avoid-form', avoidContent);
+      whatsappFloat.setAttribute('aria-hidden', String(avoidContent));
+      whatsappFloat.tabIndex = avoidContent ? -1 : 0;
+    };
+    phoneLayout.addEventListener?.('change', updateContact);
     const contentObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) visibleContent.add(entry.target);
         else visibleContent.delete(entry.target);
       });
-      const avoidContent = visibleContent.size > 0;
-      whatsappFloat.classList.toggle('avoid-form', avoidContent);
-      whatsappFloat.setAttribute('aria-hidden', String(avoidContent));
-      whatsappFloat.tabIndex = avoidContent ? -1 : 0;
+      updateContact();
     }, { threshold: 0.02 });
     protectedContent.forEach((target) => contentObserver.observe(target));
   }

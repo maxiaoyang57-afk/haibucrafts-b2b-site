@@ -38,8 +38,10 @@
 @media(max-width:900px){.buyer-feedback__heading{grid-template-columns:1fr;gap:18px}.buyer-feedback__intro{max-width:600px}.buyer-feedback__layout{grid-template-columns:1fr}.buyer-feedback .buyer-quote--spotlight{min-height:0}.buyer-feedback__stack{grid-template-columns:1fr 1fr}.buyer-feedback__bottom{align-items:flex-start;flex-direction:column;gap:18px}}
 @media(max-width:600px){.buyer-feedback{padding:54px 0;scroll-margin-top:90px}.buyer-feedback__heading{margin-bottom:24px}.buyer-feedback__stack{grid-template-columns:1fr}.buyer-feedback .buyer-quote,.buyer-feedback .buyer-quote--spotlight{padding:24px;border-radius:18px}.buyer-feedback .buyer-quote--spotlight blockquote{font-size:25px}.buyer-feedback .buyer-quote--spotlight h3{margin:8px 0 18px}.buyer-feedback__intro{font-size:16px}.buyer-feedback__cta{width:100%}}
 
-/* Floating utilities return when the reader leaves the feedback section. */
+/* Phones give the review cards the full viewport. Larger layouts reserve a side gutter. */
+@media (max-width: 680px) {
 .is-reading-feedback .whatsapp-float,.is-reading-feedback .back-top,.is-reading-feedback .mobile-cta-bar{visibility:hidden;pointer-events:none}
+}
 
 /* Keep review text visible without entrance animations. */
 .buyer-feedback .ux-reveal{opacity:1;transform:none;transition:none}

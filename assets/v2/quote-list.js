@@ -90,6 +90,7 @@
     syncFields();
     if (!listElement) return;
     listElement.replaceChildren();
+    form.dispatchEvent?.(new CustomEvent('haibu:quote-items', { detail: items.map(item => item.sku) }));
     if (!items.length) listElement.appendChild(element('li', '', 'Your quote list is empty. Browse products and use Add to Quote, or send a general inquiry below.'));
     items.forEach(item => {
       const product = productFor(item.sku);
@@ -211,6 +212,24 @@
   };
   window.HAIBU_QUOTE_LIST = {
     ready: initialize(),
+    // Seasonal selection and product pages share a single validated list.
+    setItem(sku, quantity) {
+      if (!catalog.has(sku)) throw new Error('Product unavailable. Please reload the catalog.');
+      const next = this.getItems();
+      const index = next.findIndex(item => item.sku === sku);
+      if (quantity === null) {
+        if (index >= 0) next.splice(index, 1);
+      } else {
+        if (typeof quantity !== 'string' || quantity.length > 80) throw new Error('Use up to 80 characters for a quantity.');
+        if (index >= 0) next[index].quantity = quantity;
+        else {
+          if (next.length >= MAX_ITEMS) throw new Error('Your quote list is full (20 products). Remove an item before adding another.');
+          next.push({ sku, quantity });
+        }
+      }
+      if (!persist(next)) throw new Error('Could not save changes. Check browser storage before continuing.');
+      render();
+    },
     getItems() {
       if (failed || !storage) throw new Error('Your quote list is unavailable. Please reload or use a single-product quote.');
       if (unsavedChange) throw new Error('A quote list change was not saved. Please reload and review the quantities before sending.');

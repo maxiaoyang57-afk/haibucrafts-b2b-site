@@ -636,23 +636,23 @@ const syncDirectoryCounts = async () => {
 
 const orderingQuestions = {
   "RW1917": {
-    "reviewedOn": "2026-12-11",
+    "reviewedOn": "2026-12-12",
     "question": "How many bags of dessert resin flatbacks do I need for 250 four-piece kits?",
     "selection": "Four pieces per kit × 250 kits = 1,000 flatbacks, or ten 100-piece bags by total count. If each kit needs four distinct desserts, list the four motifs and request 250 of each. Extra mixed bags cannot guarantee the missing motif. Ask for a sorted quote alongside the standard mixed-bag quote.",
     "delivery": "For a US craft kit order, give the ship-to city, state and ZIP code. Ten 100-piece bags provide 1,000 mixed flatbacks before sorting. Ask for separate figures for the pieces, motif sorting, kit packing and freight. Divide the comparable quote total by the number of complete kits you can assemble. Ask which charges are payable on arrival and whether the estimated arrival meets your kit assembly date.",
     "country": "United States",
     "deliveryQuestion": "How do I get a US delivery quote for bulk dessert flatback charms?",
-    "sampleQuestion": "What should I check on a dessert flatback sample?",
+    "sampleQuestion": "How do I check the size and back of miniature resin dessert charms?",
     "sampleAnswer": "RW1917 contains flat-backed resin dessert pieces without threading holes. Motifs include cakes, doughnuts and lollipops. The listed size range is 20–30 mm across the assortment, and each mixed bag contains 100 pieces. Ask for front, side and back views beside a millimetre ruler. Check the widest pieces against your kit compartments and the flat back against the surface you plan to use. Confirm the motif breakdown for your order against the sample."
   },
   "YX3194": {
-    "reviewedOn": "2026-12-11",
+    "reviewedOn": "2026-12-12",
     "question": "How much rainbow and cloud polymer clay mix will fill 200 slime kits?",
     "selection": "At a planned 5 g per kit, 200 kits use 1,000 g before handling loss. That equals one 1 kg reference bag of YX3194. Tare an empty pouch, weigh a trial portion and check its appearance in your kit. Measure losses in your own packing trial before ordering extra material.",
-    "delivery": "Specify decorative polymer clay, the Australian suburb, state and postcode, and the net kilograms required. YX3194 has a 1 kg reference bag. Request goods and freight as separate amounts in the same currency, with carton dimensions, gross weight and any destination charges identified. Divide the quoted total by the net kilograms of clay. Request estimated dispatch and arrival for the bulk bags or the portioned packs you selected.",
+    "delivery": "For Australian slime kits, specify decorative polymer clay sprinkles and your suburb, state and postcode. Compare one 1 kg bag with 200 individually packed 5 g pouches. Ask whether portioning is available and what it adds to the packing time. Request goods and freight as separate amounts in the same currency, with carton dimensions, gross weight and any destination charges identified. Divide the quoted total by the net kilograms of clay. Request estimated dispatch and arrival for the bulk bags or the portioned packs you selected.",
     "country": "Australia",
     "deliveryQuestion": "How do I compare delivered prices to Australia for bulk polymer clay sprinkles for craft kits?",
-    "sampleQuestion": "Can I compare loose clay sprinkles with 200 filled pouches?",
+    "sampleQuestion": "Can I order rainbow and cloud clay sprinkles in 5 g pouches for 200 slime kits?",
     "sampleAnswer": "YX3194 is a pastel blend of rainbow and cloud shapes with decorative polymer clay sprinkles for slime and shaker cards. The pieces have no threading holes. The standard pack is 1,000 g per bag. For 200 kits, ask for a bulk quote and a separate quote for 200 pouches at 5 g net each, subject to packing availability. Specify pouch dimensions and any label requirements. Request a sample showing the rainbow and cloud slices beside a millimetre ruler, including an edge view for thickness. Approve the colour and motif mix before packing."
   },
   "SLM10008": {
@@ -663,10 +663,10 @@ const orderingQuestions = {
     "deliveryQuestion": "Can I approve a pastel flower slime charm sample before bulk delivery to Canada?"
   },
   "MA084": {
-    "reviewedOn": "2026-12-11",
-    "question": "Will hollow star sequins pass through my shaker kit opening?",
+    "reviewedOn": "2026-12-12",
+    "question": "Will holographic hollow star sequins fit through a shaker charm fill opening?",
     "selection": "MA084 has a star-shaped outline, an open centre and a holographic finish. For a shaker charm, ask for the widest span between the outer tips in millimetres. The centre opening can be measured separately if your design needs that dimension. Measure the narrowest clear opening in your shaker. For a slot, record both its length and width. Try several stars in the actual opening before ordering. Check that the points pass freely and that the stars still move once the shaker is sealed.",
-    "delivery": "For a UK shaker kit, request a sample of MA084 to check star width against the fill opening. Weigh an approved fill and multiply by the kit count for the required net weight. Send the delivery town, UK postcode and packing deadline. Ask for bulk and portioned bag prices, carton dimensions and gross weight, freight to that postcode, and which destination charges are included. Request the estimated arrival for each packing option.",
+    "delivery": "For delivery to the UK, compare loose holographic hollow star confetti with individually bagged portions at the same net weight. For 500 kits, specify the approved grams per bag and request a separate filling charge. Send the delivery town, UK postcode and packing deadline. Ask for bulk and portioned bag prices, carton dimensions and gross weight, freight to that postcode, and which destination charges are included. Request the estimated arrival for each packing option.",
     "country": "United Kingdom",
     "deliveryQuestion": "What do I need for a UK delivery estimate for bulk hollow star confetti?",
     "sampleQuestion": "How much hollow star confetti should I order for 500 kits?",
@@ -752,6 +752,10 @@ for (const category of categories) {
     if (related.length !== Math.min(3, categoryProducts.length - 1) || new Set(related.map(item => item?.sku)).size !== related.length || related.some((item) => !item || item.sku === product.sku || item.categorySlug !== category.slug)) {
       throw new Error(`Invalid related-product configuration for ${product.sku}`);
     }
+    if (product.sku === 'MA084') {
+      product.overview = 'These holographic star sequins have an open centre. For shaker kits, compare the widest span across the outer tips with the narrowest part of the fill opening. Request a sample to check that the points pass freely.';
+      product.customMetaDescription = 'Holographic hollow star sequins for shaker kits. Check MA084 against your fill opening and compare loose confetti with individually packed portions.';
+    }
     const description = product.customMetaDescription || metaDescription(product);
     const quoteParams = new URLSearchParams({
       source: 'product-detail',
@@ -813,8 +817,11 @@ for (const category of categories) {
     const buyerFit = product.buyerHeading && product.buyerCopy && product.applications.length
       ? `<section class="section" data-buyer-fit="${escapeHtml(product.sku)}"><div class="container split"><div><span class="eyebrow">Wholesale buyer fit</span><h2>${escapeHtml(product.buyerHeading)}</h2><p>${escapeHtml(product.buyerCopy)}</p></div><div class="card"><h3>Application directions</h3><ul class="checklist">${product.applications.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul><p>These are decorative craft components, not edible products. Exact dimensions, composition, mix ratio, packing and lead time are confirmed against the approved sample and quotation.</p></div></div></section>`
       : '';
-    const highlightsMarkup = product.approvedListing
-      ? product.approvedListing.keySellingPoints.map((item) => `<li>${escapeHtml(item)}</li>`).join('\n              ')
+    const highlights = product.sku === 'MA084'
+      ? ['Measure the slot length and width in millimetres', 'Weigh a trial fill to calculate the net grams per kit', 'Ask for loose and portioned prices for the same total weight']
+      : product.approvedListing?.keySellingPoints;
+    const highlightsMarkup = highlights
+      ? highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join('\n              ')
       : `<li>${product.batchProduct ? 'Sample and product-code based quotation' : 'Product-code based quotation'}</li>
               <li>${product.batchProduct ? 'Mixed-SKU and private-label packaging review' : 'Mixed-SKU and packaging review'}</li>
               <li>${product.batchProduct ? 'Lead-time and destination-market document review' : 'Export and documentation coordination'}</li>`;
@@ -899,7 +906,7 @@ ${galleryStylesheet}  <script type="application/ld+json">${structuredData}</scri
               <a class="btn btn-primary" href="${quoteHref}">Request Quote for ${escapeHtml(product.sku)}</a>
               <a class="btn btn-light" href="/v2-preview/products/${escapeHtml(product.categorySlug)}/">Back to Category</a>
             </div>
-            <p class="product-detail-note">Pricing, MOQ, lead time and document availability are confirmed after reviewing the exact product code, packing format, quantity and destination market.</p>
+            ${ordering?.sampleQuestion ? `<p class="product-detail-note"><a href="#kit-planning">Check fit and quantity</a> · <a href="#delivery-quote">Delivery to ${escapeHtml(ordering.country)}</a></p>` : ''}<p class="product-detail-note">Pricing, MOQ, lead time and document availability are confirmed after reviewing the exact product code, packing format, quantity and destination market.</p>
           </div>
         </div>
       </div>

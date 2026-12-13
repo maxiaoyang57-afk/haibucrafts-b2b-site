@@ -1,0 +1,70 @@
+.sourcing.container {
+  margin-block: 26px 0;
+  border: 1px solid #dedced;
+  background: linear-gradient(108deg, #f7f6ff, #fdfafb);
+  border-radius: 20px;
+  padding: clamp(16px, 2.2vw, 28px);
+  scroll-margin-top: 130px;
+  color: var(--ink);
+}
+.sourcing-head, .batch-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.sourcing h2 {font-size: clamp(21px, 2vw, 27px); line-height:1.25; margin:0; letter-spacing:-.025em}
+.sourcing p, .sourcing small {color:#50586e; font-size:14px; line-height:1.5}
+.sourcing p {margin:12px 0 0}
+.sourcing a {color:#5144a5; font-weight:600; text-underline-offset:3px}
+.sourcing-options, .batch-inputs {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px}
+.sourcing-item {display:flex; flex-direction:column; justify-content:space-between; padding:14px; background:#fff; border:1px solid var(--line); border-radius:14px}
+.sourcing-item a {display:flex; gap:14px; align-items:center; font-size:14px; line-height:1.5; color:#50586e; font-weight:400; text-decoration:none}
+.sourcing-item a:hover strong {text-decoration:underline}
+.sourcing-item img {object-fit:contain; border-radius:10px; flex:none}
+.sourcing-item strong, .sourcing small, .sourcing output {display:block}
+.sourcing-item strong {font-size:16px; color:var(--ink)}
+.sourcing-item small {color:#5144a5; font-weight:700; font-size:12px; letter-spacing:.06em}
+.sourcing-item .btn {width:100%; min-height:44px; margin-top:12px}
+.sourcing-item .btn[aria-pressed=true] {background:#e7f6ed; color:#16583b; border-color:#bcdfcb}
+.batch-inputs {grid-template-columns:1fr 1fr 1fr 1fr 2fr}
+.batch-inputs label {font-size:14px; font-weight:600; min-width:0}
+.batch-inputs :is(input,select) {display:block; width:100%; height:46px; margin-top:6px; color:var(--ink); border:1px solid #cac9dc; border-radius:9px; background:white; padding:0 10px; font:400 16px Arial,sans-serif}
+.sourcing :is(input,select,a,button):focus-visible {outline:3px solid #6553ca; outline-offset:3px}
+.batch-result {margin-top:20px; padding-top:16px; border-top:1px solid #dedced}
+.sourcing output {font-weight:700; color:#473ba4; font-size:19px}
+.batch-status:not(:empty) {margin-top:10px; color:#943116}
+@media (max-width:1060px) {
+  .batch-inputs {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .batch-inputs label:last-child {grid-column:1 / -1}
+  .sourcing-item a {flex-direction:column; align-items:flex-start}
+}
+@media (max-width:750px) {
+  .sourcing-options {grid-template-columns:1fr; gap:10px}
+  .sourcing-item a {flex-direction:row; align-items:center}
+  .sourcing-item img {width:66px; height:66px}
+  .batch-result .btn {width:100%}
+  .sourcing-item {padding:12px}
+}
+/* Keep the comparison and estimate controls clear of the fixed contact area. */
+.sourcing .batch-result button {border:0; cursor:pointer; font:inherit; font-weight:600}
+body main .page-hero {padding-block:clamp(24px,3vw,42px)}
+body main .page-hero h1 {font-size:clamp(32px,4vw,54px); text-wrap:balance}
+@media (min-width:681px) {
+  .sourcing.container {
+    --left:max(20px, calc((100% - var(--max)) / 2));
+    width:auto;
+    margin-inline:var(--left) max(var(--left),var(--controls-space,252px));
+  }
+}
+@media (min-width:681px) and (max-width:1240px) {
+  .sourcing.container {--controls-space:98px}
+  body[data-page] .whatsapp-float {width:62px; min-height:62px; padding:7px; gap:0}
+  body[data-page] .whatsapp-float .wa-copy {display:none}
+}
+@media (max-width:680px) {
+  body.sourcing-in-view .whatsapp-float,body.sourcing-in-view .back-top {visibility:hidden;pointer-events:none}
+  .sourcing.container {scroll-margin-top:94px}
+  .batch-inputs select {font-size:16px}
+}

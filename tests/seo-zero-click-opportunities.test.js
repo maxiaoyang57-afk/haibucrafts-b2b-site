@@ -9,8 +9,8 @@ const cases = [
   {
     production: 'products/sequins-glitter-confetti/index.html',
     preview: 'v2-preview/products/sequins-glitter-confetti/index.html',
-    title: 'Wholesale Sequins & Glitter Confetti for Crafts | HAIBUCRAFT',
-    h1: 'Wholesale Sequins, Glitter &amp; Craft Confetti',
+    title: 'Bulk Sequins for Crafts, Shakers & Slime | HAIBUCRAFT',
+    h1: 'Bulk Sequins and Craft Confetti',
     phrase: 'craft confetti in bulk'
   },
   {
@@ -51,7 +51,7 @@ for (const item of cases) {
 test('SEO production map persists the four opportunity-page snippets', async () => {
   const map = JSON.parse(await readFile(path.join(root, 'v2-preview', 'seo-production-map.json'), 'utf8'));
   const expected = new Map([
-    ['/products/sequins-glitter-confetti/', 'Wholesale Sequins & Glitter Confetti for Crafts | HAIBUCRAFT'],
+    ['/products/sequins-glitter-confetti/', 'Bulk Sequins for Crafts, Shakers & Slime | HAIBUCRAFT'],
     ['/custom-solutions/', 'OEM Craft Supplies & Private Label Packaging | HAIBUCRAFT'],
     ['/themes/holiday/', 'Christmas & Halloween Craft Charms Wholesale | HAIBUCRAFT'],
     ['/products/polymer-clay-slices-wholesale/yx043-colorful-candy-round-slices/', 'Candy Polymer Clay Slices Wholesale – YX043 | HAIBUCRAFT']

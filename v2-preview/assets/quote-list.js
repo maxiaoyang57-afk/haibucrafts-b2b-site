@@ -145,6 +145,12 @@
     buttons.push({ button, sku: product.sku });
     parent.appendChild(button);
   };
+  const sourcing = document.querySelector('main .sourcing');
+  if (sourcing && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle('sourcing-in-view', entry.isIntersecting);
+    }).observe(sourcing);
+  }
   const initialize = async () => {
     try {
       const response = await fetch(`${ASSET_ROOT}product-catalog.json`);
@@ -179,6 +185,9 @@
         const link = card.querySelector('.get-quote');
         const sku = link ? new URL(link.href).searchParams.get('product_code') : '';
         addButton(card.querySelector('.product-card-actions') || card, productFor(sku));
+      });
+      document.querySelectorAll('[data-compare-sku]').forEach(slot => {
+        addButton(slot, productFor(slot.dataset.compareSku));
       });
       const detail = [...catalog.values()].find(product => productPath(product) === location.pathname);
       if (detail) {

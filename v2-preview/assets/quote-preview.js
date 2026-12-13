@@ -84,6 +84,19 @@
     const field = form.elements.namedItem(name);
     if (field && !field.value) setValue(name, nextValue);
   };
+  // Consume a planner estimate once, in the originating tab only.
+  if (contextSource === 'batch-plan') {
+    try {
+      const brief = JSON.parse(sessionStorage.getItem('haibu_batch_v1') || 'null');
+      if (brief) {
+        sessionStorage.removeItem('haibu_batch_v1');
+        for (const key of ['quantity', 'intended_use', 'packaging', 'message']) {
+          const input = form.elements.namedItem(key);
+          if (input && !input.value && typeof brief[key] === 'string') input.value = brief[key];
+        }
+      }
+    } catch { /* The normal inquiry remains usable without storage. */ }
+  }
   // Keep shipping notes in the current tab, never in tracking URLs.
   const seasonalKey = 'haibu_seasonal_v1';
   let seasonalDraft = null;

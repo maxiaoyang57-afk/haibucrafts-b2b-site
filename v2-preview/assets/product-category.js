@@ -59,6 +59,24 @@
   emptyState.innerHTML = `<h3>No matching products found</h3><p>Try another product code or style. You can also describe the required item in a quotation request.</p><div class="actions"><button class="btn btn-light" type="button" data-show-all-products>Show All Products</button><a class="btn btn-primary" href="${quoteHref}">Describe Your Requirement</a></div>`;
   productGrid?.insertAdjacentElement('afterend', emptyState);
 
+  // A motif may belong to several filters. Keep the catalog's original type.
+  const motifs = {
+    ocean: /\b(?:ocean|marine|sea|seashells?|seahorses?|dolphins?|whales?|sharks?|mermaids?|starfish|jellyfish|octopus|stingrays?|crabs?|coral cluster|scallop[ -]shells?|pearl shells?)\b/i,
+    fruit: /\b(?:fruits?|strawberr(?:y|ies)|cherr(?:y|ies)|watermelons?|pineapples?|kiwis?|blueberr(?:y|ies)|grapes?|lemons?|peaches|peach|avocados?|bananas?|citrus|mangoes?|apples?|oranges?)\b/i,
+    animal: /\b(?:animals?|cats?|kittens?|dogs?|puppies|puppy|rabbits?|bunnies|bunny|bears?|pandas?|ducks?|ducklings?|piglets?|pigs?|turtles?|frogs?|raccoons?|lions?|elephants?|foxes|fox|penguins?|dolphins?|whales?|sharks?|owls?|giraffes?|deer|hamsters?|hedgehogs?|monkeys?|koalas?)\b/i,
+    sweet: /\b(?:desserts?|sweets|candy|candies|chocolates?|lollipops?|cookies|cookie|cupcakes?|cakes?|macarons?|donuts?|doughnuts?|ice cream|popsicles?|biscuits?|waffles?|marshmallows?)\b/i,
+    seasonal: /\b(?:christmas|halloween|easter|valentine'?s?|santa|gingerbread|snowmen|snowman|snowflakes?|reindeer|jack-o-lanterns?|thanksgiving)\b/i,
+    mixed: /\b(?:mix|mixed|assorted|assortment)\b/i
+  };
+  const themes = new Map();
+  if (page === 'resin-charms') {
+    for (const card of cards) {
+      const title = card.querySelector('h3')?.textContent || '';
+      const tags = Object.keys(motifs).filter(key => motifs[key].test(title));
+      themes.set(card, tags);
+    }
+  }
+
   let activeFilter = 'all';
 
   const applyFilters = () => {
@@ -73,7 +91,7 @@
       const tags = `${card.dataset.tags || ''} ${codes}`.toLowerCase();
       const category = (card.dataset.category || '').toLowerCase();
       const matchesQuery = !query || (hasExactSku ? sku.toLowerCase() === query : tags.includes(query));
-      const matchesFilter = activeFilter === 'all' || category === activeFilter || (activeFilter === 'buyer-comparison' && card.hasAttribute('data-buyer-comparison')) || (activeFilter === 'seasonal' && ['christmas', 'halloween', 'easter'].includes(category));
+      const matchesFilter = activeFilter === 'all' || category === activeFilter || themes.get(card)?.includes(activeFilter) || (activeFilter === 'buyer-comparison' && card.hasAttribute('data-buyer-comparison')) || (activeFilter === 'seasonal' && ['christmas', 'halloween', 'easter'].includes(category));
       const show = matchesQuery && matchesFilter;
       card.hidden = !show;
       if (show) visible += 1;
@@ -210,5 +228,55 @@
     footerSlot.parentNode.insertBefore(section, footerSlot);
   }
 
-  applyFilters();
+  // Only restore on a return from the exact detail page, or browser Back.
+  // Keep free-text queries out of URLs, analytics and persistent storage.
+  const storageKey = 'categoryReturn:' + location.pathname;
+  productGrid?.addEventListener('click', event => {
+    const link = event.target.closest('a.product-detail-link');
+    if (!link || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const selection = {
+      detail: link.href, filter: activeFilter, query: searchInput?.value || '',
+      top: link.getBoundingClientRect().top, time: Date.now()
+    };
+    try { sessionStorage.setItem(storageKey, JSON.stringify(selection)); } catch {}
+    try { history.replaceState({ ...history.state, categoryReturn: selection }, ''); } catch {}
+  });
+
+  function readSelection() {
+    let pending;
+    try {
+      pending = JSON.parse(sessionStorage.getItem(storageKey));
+      sessionStorage.removeItem(storageKey);
+    } catch {}
+    if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+      return history.state?.categoryReturn;
+    }
+    if (pending && document.referrer === pending.detail && !location.hash) return pending;
+  }
+  const saved = readSelection();
+  const selected = saved && Date.now() - saved.time < 1800000 &&
+    filterButtons.find(button => button.dataset.productFilter === saved.filter);
+  const target = selected && [...productGrid.querySelectorAll('a.product-detail-link')]
+    .find(link => link.href === saved.detail);
+  if (target) {
+    if (searchInput) searchInput.value = saved.query;
+    selected.click();
+    // The phone pager expands to include the focused card before scrolling.
+    const restore = () => {
+      if (target.closest('[hidden]')) return;
+      const card = target.closest('[data-product-card]');
+      card.removeAttribute('data-mobile-browse-hidden');
+      target.focus({ preventScroll: true });
+      // Let the mobile pager include preceding rows without expanding every item.
+      productGrid.dataset.mobileUnpaged = productGrid.dataset.mobileUnpaged || 'false';
+      requestAnimationFrame(() => {
+        const offset = Math.max(90, Math.min(innerHeight - 80, saved.top));
+        window.scrollBy({ top: target.getBoundingClientRect().top - offset, behavior: 'instant' });
+      });
+    };
+    if (document.readyState === 'complete') requestAnimationFrame(restore);
+    else window.addEventListener('load', () => requestAnimationFrame(restore), { once: true });
+  } else {
+    applyFilters();
+  }
 })();

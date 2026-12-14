@@ -665,7 +665,7 @@ const orderingQuestions = {
   "MA084": {
     "reviewedOn": "2026-12-12",
     "question": "Will holographic hollow star sequins fit through a shaker charm fill opening?",
-    "selection": "MA084 has a star-shaped outline, an open centre and a holographic finish. For a shaker charm, ask for the widest span between the outer tips in millimetres. The centre opening can be measured separately if your design needs that dimension. Measure the narrowest clear opening in your shaker. For a slot, record both its length and width. Try several stars in the actual opening before ordering. Check that the points pass freely and that the stars still move once the shaker is sealed.",
+    "selection": "MA084 has a star-shaped outline, an open centre and a holographic finish. For a shaker charm, compare the widest outer span of a sample with the fill opening. The approximate 2 mm measurement refers to the opening in the star itself. Measure the narrowest clear opening in your shaker. For a slot, record both its length and width. Try several stars in the actual opening before ordering. Check that the points pass freely and that the stars still move once the shaker is sealed.",
     "delivery": "For delivery to the UK, compare loose holographic hollow star confetti with individually bagged portions at the same net weight. For 500 kits, specify the approved grams per bag and request a separate filling charge. Send the delivery town, UK postcode and packing deadline. Ask for bulk and portioned bag prices, carton dimensions and gross weight, freight to that postcode, and which destination charges are included. Request the estimated arrival for each packing option.",
     "country": "United Kingdom",
     "deliveryQuestion": "What do I need for a UK delivery estimate for bulk hollow star confetti?",
@@ -753,7 +753,7 @@ for (const category of categories) {
       throw new Error(`Invalid related-product configuration for ${product.sku}`);
     }
     if (product.sku === 'MA084') {
-      product.overview = 'These holographic star sequins have an open centre. For shaker kits, compare the widest span across the outer tips with the narrowest part of the fill opening. Request a sample to check that the points pass freely.';
+      product.overview = 'MA084 hollow star sequins have an outer diameter of approximately 3 mm and a centre opening of approximately 2 mm. Standard packing is 500 g per bag.';
       product.customMetaDescription = 'Holographic hollow star sequins for shaker kits. Check MA084 against your fill opening and compare loose confetti with individually packed portions.';
     }
     const description = product.customMetaDescription || metaDescription(product);
@@ -765,6 +765,15 @@ for (const category of categories) {
       image: product.image,
       landing_page: product.previewPath
     });
+    const standardSequinPack = product.sku === 'MA084' || product.sku === 'MA175';
+    if (standardSequinPack) quoteParams.set('packaging', '500 g/bag');
+    // Only the reviewed product pages use the in-flow WhatsApp links on phones.
+    const packStyles = standardSequinPack || product.sku === 'SLM26529'
+      ? `  <style>
+    .product-detail-gallery .product-detail-gallery-note { grid-row: 2; font-size: 14px; color: var(--ink, #172033); font-weight: 600; }
+    @media (max-width: 760px) { body[data-page] [data-site-footer] .whatsapp-float { display: none; } }
+  </style>\n`
+      : '';
     const quoteHref = `/v2-preview/quote/?${quoteParams.toString().replaceAll('&', '&amp;')}`;
     const ordering = orderingQuestions[product.sku];
     if (ordering?.reviewedOn && ordering.reviewedOn > product.lastModified) {
@@ -772,11 +781,11 @@ for (const category of categories) {
     }
     const packingDecision = product.purchasing?.packingUnit || (product.packingOptions.length ? product.packingOptions.join(' / ') : 'Confirm by quotation');
     const quoteWeightMarkup = product.purchasing?.quotePackWeightsGrams.length
-      ? `<h3>Request a bag weight</h3><div class="actions">${product.purchasing.quotePackWeightsGrams.map((grams) => `<a class="btn btn-light" href="${quoteHref}&amp;packaging=${grams}%20g%2Fbag">Ask about ${grams} g/bag</a>`).join('')}</div>`
+      ? `${product.sku === 'SLM26529' ? '<h3>Standard 5 g bag and custom weight requests</h3>' : '<h3>Request a bag weight</h3>'}<div class="actions">${product.purchasing.quotePackWeightsGrams.map((grams) => `<a class="btn btn-light" href="${quoteHref}&amp;packaging=${grams}%20g%2Fbag">Ask about ${grams} g/bag</a>`).join('')}</div>`
       : '';
     const purchasingMarkup = product.purchasing
       ? product.purchasing.buyerComparison
-        ? `<div class="product-purchasing" data-purchasing-sku="${product.sku}"><h2>Buyer comparison details</h2><dl><dt>Material</dt><dd>${escapeHtml(product.material)}</dd><dt>Dimensions</dt><dd>${escapeHtml(product.dimensions)}</dd><dt>Suggested use</dt><dd>${escapeHtml(product.approvedListing?.recommendedApplications || product.uses)}</dd><dt>Packing unit</dt><dd>${escapeHtml(packingDecision)}</dd><dt>MOQ</dt><dd>${escapeHtml(product.purchasing.moq)}</dd><dt>Sample time</dt><dd>${escapeHtml(product.purchasing.sampleTime)}</dd><dt>Lead time</dt><dd>${escapeHtml(product.purchasing.dispatchLeadTime)}</dd></dl><p>${escapeHtml(product.purchasing.packingNote)} Please confirm included components, any mix proportions, pack net weight and sample timing with our sales team before ordering.</p>${quoteWeightMarkup}</div>`
+        ? `<div class="product-purchasing" data-purchasing-sku="${product.sku}"><h2>Buyer comparison details</h2><dl><dt>Material</dt><dd>${escapeHtml(product.material)}</dd><dt>Dimensions</dt><dd>${escapeHtml(product.dimensions)}</dd><dt>Suggested use</dt><dd>${escapeHtml(product.approvedListing?.recommendedApplications || product.uses)}</dd><dt>Packing unit</dt><dd>${escapeHtml(packingDecision)}</dd><dt>MOQ</dt><dd>${escapeHtml(product.purchasing.moq)}</dd><dt>Sample time</dt><dd>${escapeHtml(product.purchasing.sampleTime)}</dd><dt>Lead time</dt><dd>${escapeHtml(product.purchasing.dispatchLeadTime)}</dd></dl><p>${escapeHtml(product.purchasing.packingNote)} ${product.sku === 'SLM26529' ? 'For custom orders, confirm the mix, bag weight and sample timing with our sales team.' : 'Please confirm included components, any mix proportions, pack net weight and sample timing with our sales team before ordering.'}</p>${quoteWeightMarkup}</div>`
         : `<div class="product-purchasing" data-purchasing-sku="${product.sku}"><h2>Wholesale ordering options</h2><dl><dt>Packaging</dt><dd>${product.packingOptions.length ? product.packingOptions.join(' / ') : 'Confirm by quotation'}</dd><dt>Size details</dt><dd>${escapeHtml(product.dimensions)}</dd><dt>MOQ</dt><dd>${escapeHtml(product.purchasing.moq)}</dd><dt>Dispatch lead time</dt><dd>${escapeHtml(product.purchasing.dispatchLeadTime)}</dd></dl><h3>Request a bag weight</h3><p>${escapeHtml(product.purchasing.packingNote)} Please confirm included components, any mix proportions, pack net weight and sample timing with our sales team before ordering.</p><div class="actions">${product.purchasing.quotePackWeightsGrams.map((grams) => `<a class="btn btn-light" href="${quoteHref}&amp;packaging=${grams}%20g%2Fbag">Ask about ${grams} g/bag</a>`).join('')}</div></div>`
       : '';
     const structuredData = JSON.stringify(inquiryPageSchema(product, description)).replaceAll('<', '\\u003c');
@@ -818,7 +827,7 @@ for (const category of categories) {
       ? `<section class="section" data-buyer-fit="${escapeHtml(product.sku)}"><div class="container split"><div><span class="eyebrow">Wholesale buyer fit</span><h2>${escapeHtml(product.buyerHeading)}</h2><p>${escapeHtml(product.buyerCopy)}</p></div><div class="card"><h3>Application directions</h3><ul class="checklist">${product.applications.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul><p>These are decorative craft components, not edible products. Exact dimensions, composition, mix ratio, packing and lead time are confirmed against the approved sample and quotation.</p></div></div></section>`
       : '';
     const highlights = product.sku === 'MA084'
-      ? ['Measure the slot length and width in millimetres', 'Weigh a trial fill to calculate the net grams per kit', 'Ask for loose and portioned prices for the same total weight']
+      ? ['Check the widest part of a sample against the shaker slot', 'Weigh a trial fill to calculate the net grams per kit', 'Ask for loose and portioned prices for the same total weight']
       : product.approvedListing?.keySellingPoints;
     const highlightsMarkup = highlights
       ? highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join('\n              ')
@@ -884,7 +893,7 @@ ${keywordsMeta}  <meta name="robots" content="noindex,nofollow">
   <link rel="stylesheet" href="/v2-preview/assets/site-v2.css">
   <link rel="stylesheet" href="/v2-preview/assets/site-v2-fixes.css">
   <link rel="stylesheet" href="/v2-preview/assets/product-detail.css">
-${galleryStylesheet}  <script type="application/ld+json">${structuredData}</script>
+${galleryStylesheet}${packStyles}  <script type="application/ld+json">${structuredData}</script>
 </head>
 <body data-page="${escapeHtml(product.categorySlug)}">
   <div data-site-header></div>

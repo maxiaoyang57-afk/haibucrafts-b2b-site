@@ -150,7 +150,12 @@
     }
     setInitialPrefill('sku', productCode);
     setInitialPrefill('product', productName);
-    if (/^(5|10|20|30|50) g\/bag$/.test(value('packaging'))) setInitialPrefill('packaging', value('packaging'));
+    const pack = value('packaging');
+    const standardSequinPack = contextSource === 'product-detail'
+      && (productCode === 'MA084' || productCode === 'MA175')
+      && form.elements.namedItem('sku')?.value === productCode
+      && pack === '500 g/bag';
+    if (standardSequinPack || /^(5|10|20|30|50) g\/bag$/.test(pack)) setInitialPrefill('packaging', pack);
   }
   applyQuoteAttribution();
   if (typeof window.addEventListener === 'function') {

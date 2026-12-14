@@ -765,6 +765,15 @@ for (const category of categories) {
       image: product.image,
       landing_page: product.previewPath
     });
+    const standardSequinPack = product.sku === 'MA084' || product.sku === 'MA175';
+    if (standardSequinPack) quoteParams.set('packaging', '500 g/bag');
+    // Only the reviewed product pages use the in-flow WhatsApp links on phones.
+    const packStyles = standardSequinPack || product.sku === 'SLM26529'
+      ? `  <style>
+    .product-detail-gallery .product-detail-gallery-note { grid-row: 2; font-size: 14px; color: var(--ink, #172033); font-weight: 600; }
+    @media (max-width: 760px) { body[data-page] [data-site-footer] .whatsapp-float { display: none; } }
+  </style>\n`
+      : '';
     const quoteHref = `/v2-preview/quote/?${quoteParams.toString().replaceAll('&', '&amp;')}`;
     const ordering = orderingQuestions[product.sku];
     if (ordering?.reviewedOn && ordering.reviewedOn > product.lastModified) {
@@ -884,7 +893,7 @@ ${keywordsMeta}  <meta name="robots" content="noindex,nofollow">
   <link rel="stylesheet" href="/v2-preview/assets/site-v2.css">
   <link rel="stylesheet" href="/v2-preview/assets/site-v2-fixes.css">
   <link rel="stylesheet" href="/v2-preview/assets/product-detail.css">
-${galleryStylesheet}  <script type="application/ld+json">${structuredData}</script>
+${galleryStylesheet}${packStyles}  <script type="application/ld+json">${structuredData}</script>
 </head>
 <body data-page="${escapeHtml(product.categorySlug)}">
   <div data-site-header></div>

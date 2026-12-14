@@ -146,7 +146,7 @@
       "description": "Read practical HAIBUCRAFT guides about wholesale product briefs, sample approval, packaging, quality checkpoints and custom sourcing.",
       "type": "website",
       "index": true,
-      "lastModified": "2026-11-29"
+      "lastModified": "2026-12-14"
     },
     {
       "previewPath": "/v2-preview/products/polymer-clay-slices/yx053-dragon-fruit-polymer-clay-slices-for-bulk-craft-sourcing-yx053/",
@@ -12021,6 +12021,16 @@
       "index": false,
       "generatedProduct": true,
       "archivedCatalogReference": true
+    },
+    {
+      "previewPath": "/v2-preview/blog/flower-slime-add-ins/",
+      "productionPath": "/blog/flower-slime-add-ins/",
+      "title": "Flower Slime Add-Ins: Topped Jars vs. DIY Pouches | HAIBU",
+      "description": "Would your customers rather open a finished flower garden or plant it themselves? Compare two ways to pack pastel slime charms for a 120-jar launch.",
+      "type": "article",
+      "index": true,
+      "lastModified": "2026-12-14",
+      "generatedBlog": true
     },
     {
       "previewPath": "/v2-preview/blog/slime-add-ins-sample-test/",

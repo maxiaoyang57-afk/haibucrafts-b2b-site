@@ -19,6 +19,33 @@ const migrationMapPath = path.join(previewRoot, 'production-config', 'file-migra
 const sitemapPath = path.join(previewRoot, 'production-config', 'sitemap.xml');
 
 const articles = [
+  {
+    slug: 'flower-slime-add-ins',
+    category: 'Slime & Packaging',
+    title: 'Flower Slime Add‑Ins: Top the Jar or Pack a DIY Pouch?',
+    seoTitle: 'Flower Slime Add-Ins: Topped Jars vs. DIY Pouches | HAIBU',
+    description: 'Would your customers rather open a finished flower garden or plant it themselves? Compare two ways to pack pastel slime charms for a 120-jar launch.',
+    datePublished: '2026-12-14', dateModified: '2026-12-14', lastReviewed: 'December 14, 2026', scopeReview: false,
+    inquirySource: 'flower-slime-guide', inquiryCategory: 'slime-charms', inquirySku: 'SLM10008', leadPhoto: true, inquiryName: 'Pastel Flower Slime Charm Mix',
+    dek: 'Imagine a pastel flower surrounded by tiny, multicolored polymer clay slices. Should customers see that garden when they lift the lid, or get to plant the flower themselves? Pick the moment you want in the first three seconds of your launch video.',
+    introduction: 'Start with one sample of SLM10008 and two identical jars of your own slime. Decorate one jar as a ready-to-open gift. Leave the other plain and pack the decorations alongside it for a DIY kit. The jars and slime are your display materials. The product shown here is the decorative mix.',
+    image: { src: '/assets/images/products/batch-2026-08/slm10008/slm10008-pastel-flower-slime-charms-01.webp', width: 1000, height: 1000, alt: 'Large pastel flowers around a mix of small colorful decorations on a white dish', caption: 'SLM10008 · Pastel Flower Slime Charm Mix. The photo shows the assortment. Ask which colors and how many large flowers your chosen pack will include.' },
+    sections: [
+      ['A garden under the lid', 'Leave a crescent of the base uncovered. Place one large flower off center and trail the small pieces along one edge. For a clear lid, photograph the closed jar. For an opaque lid, film the moment it comes off. If a label hides the flower, move the label before adding more decorations.', { id: 'gift-jar', paragraph: 'Pack a sample in your shipping box and send it through your usual route. Ask the recipient to photograph it before opening. If the flower has sunk or shifted, a top view taken at the packing bench may promise a scene your customer never sees.' }],
+      ['A DIY pouch for the final touch', 'Film a hand sprinkling the small pieces, then pressing the last flower into the center. Try the words “Plant your own garden” on the insert. Show the unopened pouch beside the jar in the listing so customers know they will finish the design themselves.', { id: 'diy-pouch', image: {src: '/assets/images/products/batch-2026-08/slm10008/slm10008-pastel-flower-slime-charms-05.webp', width: 1000, height: 1000, alt: 'A hand holding pastel flower charms and smaller pieces from SLM10008', caption: 'Look at the difference in scale. Check that the largest flower fits through the pouch opening and leaves room at the top for a clean seal.'}, paragraph: 'Give a packed sample to someone who has never seen the video. Watch what they do first. If they tip everything in at once, try printing “Save the big flower for last” on the card.' }],
+      ['What does a 120-jar launch actually need?', 'For example, allow one large flower plus 2 g of small polymer clay slices per jar. For 120 jars, that comes to 120 large flowers plus 240 g of small slices before samples or spares. The 240 g excludes the flowers. A 240 g bag of mixed decorations would include their weight and would not guarantee 120 flowers.', {id:'launch', emphasis:'120 large flowers plus 240 g of small slices', paragraph:'This is a custom packing request. The listing gives a typical minimum of 100 bags, subject to confirmation for your chosen packaging. Ask whether individual portions are available and what minimum applies. If every jar must feature a yellow flower, ask for a separate quote for that color. If several shades work, photograph the approved range and describe it as assorted. That gives you a second option if sorting by color adds too much cost.'}],
+      ['Compare the cost of a finished jar', 'Time your team packing ten jars each way, including sealing and checking the contents. Multiply the time difference by 12 for this example. If pouches save five minutes per ten jars, that frees one hour across 120 jars. Compare that hour of labor with the extra quoted cost of pouches, labels and freight.', {id:'cost', note:'Use the same destination and delivery date for both quotes. Divide the total cost of materials, packing, labor and delivery by the number of jars that pass your final check.'}],
+      ['Ask HAIBU for two comparable options', '“We plan to decorate 120 jars with SLM10008. Can you quote two options? For loose packing, we need 120 large pastel flowers and 240 g of small polymer clay slices packed separately. For individual packing, we need 120 sealed pouches, each with one large flower plus 2 g of slices. Can you confirm feasibility, colors, minimum order and sample cost for each option? Please include freight to [postal code, country] and confirm whether delivery by [date] is possible.”']
+    ],
+    workingTable: {
+      caption: 'What should you check on the first sample?',
+      headings: ['Your priority', 'Try first', 'Check before ordering'],
+      rows: [['A gift ready to open', 'Topped jar', 'Flower position after shipping'], ['A hands-on reveal', 'DIY pouch', 'One large flower in each portion'], ['One flower color across all jars', ['Request a color sample of SLM10008', '/v2-preview/products/slime-charms/slm10008-pastel-flower-slime-charm-mix/'], 'Sorting feasibility and extra cost']]
+    },
+    checklist: ['SLM10008 and jar count', 'Flower count and colors', 'Slice weight excluding the flower', 'Loose or portioned', 'Sample and packing costs', 'Postal code and arrival date'],
+    note: 'The jar designs and quantities are planning examples. HAIBU lists decorative components. Confirm sorting, pouch packing and availability in writing before advertising the finished set.',
+    links: [['View all six SLM10008 product photos', '/v2-preview/products/slime-charms/slm10008-pastel-flower-slime-charm-mix/'], ['Test the mix in your own slime base', '/v2-preview/blog/slime-add-ins-sample-test/'], ['Browse more slime charm mixes', '/v2-preview/products/slime-charms/']]
+  },
   slimeAddInSamplingArticle,
   oceanPhoneCaseArticle,
   phoneCaseResinCharmsArticle,
@@ -338,7 +365,7 @@ const renderPhotoReferences = (items = []) => items.length ? `<div data-photo-re
 
 const renderSectionImage = (image) => image ? `<figure style="margin:18px 0"><img src="${escapeHtml(image.src)}" width="${image.width}" height="${image.height}" alt="${escapeHtml(image.alt)}" loading="lazy" decoding="async" style="display:block;width:min(100%,600px);height:auto"><figcaption style="margin-top:8px;font-size:14px;color:var(--muted)">${escapeHtml(image.caption)}</figcaption></figure>` : '';
 
-const renderSection = ([heading, body, detail], index) => `<section${detail ? ` id="${escapeHtml(detail.id)}"` : ''}><span>${String(index + 1).padStart(2, '0')}</span><div><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(body)}</p>${renderSectionImage(detail?.image)}${detail?.paragraph ? `<p>${escapeHtml(detail.paragraph)}</p>` : ''}${detail?.note ? `<p class="custom-approval-note">${escapeHtml(detail.note)}</p>` : ''}</div></section>`;
+const renderSection = ([heading, body, detail], index) => `<section${detail ? ` id="${escapeHtml(detail.id)}"` : ''}><span>${String(index + 1).padStart(2, '0')}</span><div><h2>${escapeHtml(heading)}</h2><p>${detail?.emphasis && body.includes(detail.emphasis) ? escapeHtml(body).replace(escapeHtml(detail.emphasis), '<strong>' + escapeHtml(detail.emphasis) + '</strong>') : escapeHtml(body)}</p>${renderSectionImage(detail?.image)}${detail?.paragraph ? `<p>${escapeHtml(detail.paragraph)}</p>` : ''}${detail?.note ? `<p class="custom-approval-note">${escapeHtml(detail.note)}</p>` : ''}</div></section>`;
 
 const renderProductReferences = article => article.keychainReferences ? `<div data-guide-products="keychain-components" style="margin:28px 0 40px"><h2>Compare four real decoration references</h2><p>Each card opens its own product and inquiry. These are separate components, not an assembled kit.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px">${article.keychainReferences.map(p => {
   const params = new URLSearchParams({source:'keychain-components-guide',category:p.category,product_code:p.sku,product:p.productTitle,image:p.image,landing_page:p.href});
@@ -347,7 +374,7 @@ const renderProductReferences = article => article.keychainReferences ? `<div da
 
 for (const article of articles) {
   const previewPath = `/v2-preview/blog/${article.slug}/`;
-  const quoteHref = `/v2-preview/quote/?source=${encodeURIComponent(article.inquirySource || 'blog')}&amp;article=${article.slug}&amp;landing_page=${encodeURIComponent(previewPath)}${article.inquiryCategory ? '&amp;category=' + encodeURIComponent(article.inquiryCategory) : ''}`;
+  const quoteHref = `/v2-preview/quote/?source=${encodeURIComponent(article.inquirySource || 'blog')}&amp;article=${article.slug}&amp;landing_page=${encodeURIComponent(previewPath)}${article.inquiryCategory ? '&amp;category=' + encodeURIComponent(article.inquiryCategory) : ''}${article.inquirySku ? '&amp;product_code=' + encodeURIComponent(article.inquirySku) + '&amp;product=' + encodeURIComponent(article.inquiryName) + '&amp;image=' + encodeURIComponent(article.image.src) : ''}`;
   const video = article.video;
   const player = video ? `<figure class="blog-watch-player"><video width="1280" height="720" controls playsinline preload="none" poster="${new URL(video.thumbnailUrl).pathname}" aria-label="${escapeHtml(video.name)}"><source src="${new URL(video.contentUrl).pathname}" type="video/mp4"><p><a href="${new URL(video.contentUrl).pathname}">Open the ocean phone case video</a>.</p></video><figcaption>0:59 · English narration and on-screen captions · Illustrated demonstration</figcaption></figure>` : '';
   const featuredComponents = video ? `<section class="blog-watch-components" aria-labelledby="watch-components-title"><h2 id="watch-components-title">Find the components in the video</h2><ul>${article.links.slice(0, 3).map(([label, href]) => `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`).join('')}</ul><p>Confirm the exact designs, backs and colors against your sample.</p><p><a class="btn btn-primary" href="${quoteHref}">Ask for samples by SKU</a></p></section>` : '';
@@ -389,7 +416,17 @@ for (const article of articles) {
   <link rel="stylesheet" href="/v2-preview/assets/site-v2.css">
   <link rel="stylesheet" href="/v2-preview/assets/site-v2-fixes.css">
   <link rel="stylesheet" href="/v2-preview/assets/blog-library.css">
-  <script type="application/ld+json">${structuredData}</script>${video ? `\n  <script type="application/ld+json">${JSON.stringify(video).replaceAll('<', '\\u003c')}</script>` : ''}
+  ${article.leadPhoto ? `<style>
+  .custom-development-guide .blog-article-hero{background:#f8f6ff;padding:38px 0}
+  .custom-development-guide .blog-article-hero .container{max-width:1180px}
+  .floral-lead{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:42px}
+  .floral-lead figure{margin:0}.floral-lead img{width:100%;height:auto;border-radius:24px}.floral-lead figcaption{margin:10px 0;color:var(--muted);font-size:13px}
+  .floral-lead h1{text-wrap:balance}.floral-lead a.btn{margin-top:20px}
+  .custom-development-guide .blog-article-body{min-width:0;grid-template-columns:minmax(0,1fr)}.blog-article-body table a{color:var(--brand-dark);font-weight:700;text-decoration:underline}
+  .blog-article-body section:last-of-type{background:#f6f4ff;border-radius:16px;padding:24px}
+  @media(max-width:780px){.floral-lead{grid-template-columns:minmax(0,1fr);gap:24px}.floral-lead img{max-width:420px;margin:auto}.blog-article-body table :is(td,th){font-size:14px;padding:8px 5px!important;overflow-wrap:anywhere}.custom-development-guide .blog-article-hero{padding:18px 0}.floral-lead .breadcrumbs{font-size:12px}}
+  </style>
+  ` : ''}<script type="application/ld+json">${structuredData}</script>${video ? `\n  <script type="application/ld+json">${JSON.stringify(video).replaceAll('<', '\\u003c')}</script>` : ''}
 </head>
 <body data-page="blog-article"${article.processOverview || article.image ? ' class="custom-development-guide"' : ''}>
   <div data-site-header></div>
@@ -397,27 +434,27 @@ for (const article of articles) {
     <section class="blog-article-hero${video ? ' blog-watch-hero' : ''}">
       <div class="container">
         <div class="breadcrumbs"><a href="/v2-preview/">Home</a> / <a href="/v2-preview/blog/">Blog</a> / ${escapeHtml(article.title)}</div>
-        <span class="eyebrow">${escapeHtml(article.category)}</span>
+        ${article.leadPhoto ? '<div class="floral-lead"><div>' : ''}<span class="eyebrow">${escapeHtml(article.category)}</span>
         <h1>${escapeHtml(article.title)}</h1>
         <p>${escapeHtml(article.dek)}</p>${player ? `\n        ${player}` : ''}${article.watchGuide ? `\n        <p><a href="${escapeHtml(article.watchGuide.href)}">${escapeHtml(article.watchGuide.label)} →</a></p>` : ''}
         <div class="blog-article-meta blog-authorship">
           <span>By <a href="/v2-preview/about/editorial-policy/">HAIBUCRAFT Buyer Resources</a></span>
 ${article.scopeReview === false ? '' : '          <span>Scope reviewed by <a href="/v2-preview/about/editorial-policy/#review">Product &amp; Quality Coordination</a></span>\n'}          <span>${article.scopeReview === false ? 'Updated' : 'Last reviewed'} ${escapeHtml(article.lastReviewed || 'August 6, 2026')}</span>
         </div>
-        <p class="blog-review-note">${article.scopeReview === false ? 'Sourcing guidance for a project-specific discussion. Confirm the applicable steps and terms in writing with HAIBU. See our <a href="/v2-preview/about/editorial-policy/">editorial policy</a>.' : 'Internal sourcing guidance based on catalog, sample, packaging, production and document-review workflows. Review scope is explained in the <a href="/v2-preview/about/editorial-policy/">editorial policy</a>.'}</p>
+        ${article.leadPhoto ? `<a class="btn btn-primary" href="${escapeHtml(article.links[0][1])}">See the flower mix →</a></div><figure><img fetchpriority="high" src="${escapeHtml(article.image.src)}" width="${article.image.width}" height="${article.image.height}" alt="${escapeHtml(article.image.alt)}"><figcaption>${escapeHtml(article.image.caption)}</figcaption></figure></div>` : ''}<p class="blog-review-note">${article.scopeReview === false ? 'Sourcing guidance for a project-specific discussion. Confirm the applicable steps and terms in writing with HAIBU. See our <a href="/v2-preview/about/editorial-policy/">editorial policy</a>.' : 'Internal sourcing guidance based on catalog, sample, packaging, production and document-review workflows. Review scope is explained in the <a href="/v2-preview/about/editorial-policy/">editorial policy</a>.'}</p>
       </div>
     </section>
 ${article.processOverview ? `    ${processOverview}\n` : ''}    <section class="section">
       <div class="container blog-article-layout">
         <article class="blog-article-body">${featuredComponents ? `\n          ${featuredComponents}` : ''}
-${article.introduction ? `          <p class="custom-guide-intro">${escapeHtml(article.introduction)}</p>\n` : ''}${article.image ? `          <figure style="margin:0 0 32px"><img src="${escapeHtml(article.image.src)}" width="${article.image.width}" height="${article.image.height}" alt="${escapeHtml(article.image.alt)}" loading="lazy" style="display:block;width:min(100%,520px);height:auto;object-fit:contain;margin:auto"><figcaption style="margin-top:12px;font-size:14px;color:var(--muted)">${escapeHtml(article.image.caption)}</figcaption></figure>\n` : ''}          ${renderPhotoReferences(article.productReferences)}${renderProductReferences(article)}${article.sections.map(renderSection).join('\n          ')}
+${article.introduction ? `          <p class="custom-guide-intro">${escapeHtml(article.introduction)}</p>\n` : ''}${article.image && !article.leadPhoto ? `          <figure style="margin:0 0 32px"><img src="${escapeHtml(article.image.src)}" width="${article.image.width}" height="${article.image.height}" alt="${escapeHtml(article.image.alt)}" loading="lazy" style="display:block;width:min(100%,520px);height:auto;object-fit:contain;margin:auto"><figcaption style="margin-top:12px;font-size:14px;color:var(--muted)">${escapeHtml(article.image.caption)}</figcaption></figure>\n` : ''}          ${renderPhotoReferences(article.productReferences)}${renderProductReferences(article)}${article.sections.map(renderSection).join('\n          ')}
 ${article.workingTable ? `          <div style="overflow-x:auto;margin:28px 0"><table${article.workingTable.id ? ` id="${escapeHtml(article.workingTable.id)}"` : ''} style="width:100%;border-collapse:collapse;font-size:15px"><caption style="text-align:left;margin-bottom:12px">${escapeHtml(article.workingTable.caption)}</caption><thead><tr>${article.workingTable.headings.map(heading => `<th scope="col" style="text-align:left;padding:12px;border-bottom:2px solid var(--line)">${escapeHtml(heading)}</th>`).join('')}</tr></thead><tbody>${article.workingTable.rows.map(row => `<tr>${row.map(cell => `<td style="padding:12px;border-bottom:1px solid var(--line);vertical-align:top">${Array.isArray(cell) ? `<a href="${escapeHtml(cell[1])}">${escapeHtml(cell[0])}</a>` : escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>\n` : ''}${article.sources ? `          <p style="font-size:14px">Technical reference: ${article.sources.map(([label, href]) => `<a href="${escapeHtml(href)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`).join('; ')}.</p>\n` : ''}          <div class="scope-note">${escapeHtml(article.note)}</div>
         </article>
         <aside class="blog-checklist-card">
           <span class="eyebrow">Working Checklist</span>
           <h2>Use this in your inquiry.</h2>
           <ul class="checklist">${article.checklist.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
-          <a class="btn btn-primary" href="${quoteHref}">Prepare an Inquiry</a>
+          <a class="btn btn-primary" href="${quoteHref}">${article.inquirySku ? 'Ask about ' + escapeHtml(article.inquirySku) : 'Prepare an Inquiry'}</a>
         </aside>
       </div>
     </section>

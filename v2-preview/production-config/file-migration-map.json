@@ -8401,6 +8401,13 @@
       "generatedProduct": true
     },
     {
+      "source": "v2-preview/blog/flower-slime-add-ins/index.html",
+      "destination": "blog/flower-slime-add-ins/index.html",
+      "action": "create",
+      "productionPath": "/blog/flower-slime-add-ins/",
+      "generatedBlog": true
+    },
+    {
       "source": "v2-preview/blog/slime-add-ins-sample-test/index.html",
       "destination": "blog/slime-add-ins-sample-test/index.html",
       "action": "create",

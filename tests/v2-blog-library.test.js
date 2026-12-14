@@ -7,13 +7,13 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const previewRoot = path.join(root, 'v2-preview');
 
-test('blog library publishes twenty-four linked buyer resources', async () => {
+test('blog library publishes twenty-five linked buyer resources', async () => {
   const seoMap = JSON.parse(await readFile(path.join(previewRoot, 'seo-production-map.json'), 'utf8'));
   const routes = seoMap.routes.filter((route) => route.generatedBlog);
-  assert.equal(routes.length, 24);
+  assert.equal(routes.length, 25);
 
   const hub = await readFile(path.join(previewRoot, 'blog', 'index.html'), 'utf8');
-  assert.equal((hub.match(/class="blog-guide-card"/g) || []).length, 24);
+  assert.equal((hub.match(/class="blog-guide-card"/g) || []).length, 25);
 
   for (const route of routes) {
     const relative = route.previewPath.slice('/v2-preview/'.length);
@@ -24,6 +24,7 @@ test('blog library publishes twenty-four linked buyer resources', async () => {
     assert.match(html, /"@type":"BlogPosting"/);
     assert.match(html, /class="blog-article-body"/);
     const inquirySources = {
+      'flower-slime-add-ins': 'flower-slime-guide',
       'slime-add-ins-sample-test': 'slime-add-in-sampling',
       'ocean-phone-case-charm-video': 'ocean-phone-case-video',
       'wholesale-resin-charms-for-phone-cases': 'phone-case-resin-charms-guide',
@@ -33,6 +34,11 @@ test('blog library publishes twenty-four linked buyer resources', async () => {
       'polymer-clay-slice-buying-guide': 'polymer-liquid-samples'
     };
     const slug = path.basename(relative);
+    if (slug === 'flower-slime-add-ins') {
+      assert.match(html, /product_code=SLM10008/);
+      assert.match(html, /120 large flowers plus 240 g/);
+      assert.match(html, /slm10008-pastel-flower-slime-charm-mix\//);
+    }
     assert.match(html, new RegExp(`source=${inquirySources[slug] || 'blog'}(?:&amp;|")`));
   }
 });

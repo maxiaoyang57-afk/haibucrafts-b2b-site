@@ -7,13 +7,13 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const previewRoot = path.join(root, 'v2-preview');
 
-test('blog library publishes twenty-five linked buyer resources', async () => {
+test('blog library publishes twenty-seven linked buyer resources', async () => {
   const seoMap = JSON.parse(await readFile(path.join(previewRoot, 'seo-production-map.json'), 'utf8'));
   const routes = seoMap.routes.filter((route) => route.generatedBlog);
-  assert.equal(routes.length, 25);
+  assert.equal(routes.length, 27);
 
   const hub = await readFile(path.join(previewRoot, 'blog', 'index.html'), 'utf8');
-  assert.equal((hub.match(/class="blog-guide-card"/g) || []).length, 25);
+  assert.equal((hub.match(/class="blog-guide-card"/g) || []).length, 27);
 
   for (const route of routes) {
     const relative = route.previewPath.slice('/v2-preview/'.length);
@@ -22,8 +22,19 @@ test('blog library publishes twenty-five linked buyer resources', async () => {
     const html = await readFile(file, 'utf8');
     assert.match(html, /type="application\/ld\+json"/);
     assert.match(html, /"@type":"BlogPosting"/);
-    assert.match(html, /class="blog-article-body"/);
+    const slug = path.basename(relative);
+    const interactive = ['sequin-size-chart-shaker-cards', 'bulk-polymer-clay-sprinkles-kit-packing'].includes(slug);
+    if (interactive) {
+      assert.ok(html.includes('<article class="guide-math"'));
+      assert.ok(html.includes('<div class="gdm-copy">'));
+      assert.ok(html.includes('src="/v2-preview/assets/buying-guides-20261217.js"'));
+      assert.ok(hub.includes(route.previewPath));
+    } else {
+      assert.match(html, /class="blog-article-body"/);
+    }
     const inquirySources = {
+      'sequin-size-chart-shaker-cards': 'sequin-size-chart',
+      'bulk-polymer-clay-sprinkles-kit-packing': 'polymer-clay-kit-packing',
       'flower-slime-add-ins': 'flower-slime-guide',
       'slime-add-ins-sample-test': 'slime-add-in-sampling',
       'ocean-phone-case-charm-video': 'ocean-phone-case-video',
@@ -33,7 +44,6 @@ test('blog library publishes twenty-five linked buyer resources', async () => {
       'strawberry-polymer-clay-slices-wholesale': 'strawberry-slices-blog',
       'polymer-clay-slice-buying-guide': 'polymer-liquid-samples'
     };
-    const slug = path.basename(relative);
     if (slug === 'flower-slime-add-ins') {
       assert.match(html, /product_code=SLM10008/);
       assert.match(html, /120 large flowers plus 240 g/);

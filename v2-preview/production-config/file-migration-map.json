@@ -8576,6 +8576,20 @@
       "generatedBlog": true
     },
     {
+      "source": "v2-preview/blog/sequin-size-chart-shaker-cards/index.html",
+      "destination": "blog/sequin-size-chart-shaker-cards/index.html",
+      "action": "create",
+      "productionPath": "/blog/sequin-size-chart-shaker-cards/",
+      "generatedBlog": true
+    },
+    {
+      "source": "v2-preview/blog/bulk-polymer-clay-sprinkles-kit-packing/index.html",
+      "destination": "blog/bulk-polymer-clay-sprinkles-kit-packing/index.html",
+      "action": "create",
+      "productionPath": "/blog/bulk-polymer-clay-sprinkles-kit-packing/",
+      "generatedBlog": true
+    },
+    {
       "source": "v2-preview/quote/index.html",
       "destination": "request-quote/index.html",
       "action": "create",

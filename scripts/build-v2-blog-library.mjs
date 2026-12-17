@@ -10,6 +10,7 @@ import { photoSourcingArticle } from './content/photo-sourcing.mjs';
 import { phoneCaseResinCharmsArticle } from './content/phone-case-resin-charms.mjs';
 import { slimeAddInSamplingArticle } from './content/slime-add-in-sampling.mjs';
 import { oceanPhoneCaseArticle } from './content/ocean-phone-case-video.mjs';
+import { buyingGuides, renderBuyingGuide } from './content/buying-guides-20261217.mjs';
 
 const root = process.cwd();
 const previewRoot = path.join(root, 'v2-preview');
@@ -349,7 +350,8 @@ const articles = [
       ['YX4109 Product Detail', '/v2-preview/products/polymer-clay-slices/yx4109-wholesale-500-g-christmas-polymer-clay-slices-with-candy-cane-tree-gingerbread-designs/'],
       ['Private-Label Packaging Brief', '/v2-preview/blog/private-label-packaging-brief/']
     ]
-  }
+  },
+  ...buyingGuides
 ];
 
 const escapeHtml = (value) => value
@@ -405,7 +407,9 @@ for (const article of articles) {
     },
     mainEntityOfPage: `https://www.haibucrafts.com/blog/${article.slug}/`
   }).replaceAll('<', '\\u003c');
-  const html = `<!DOCTYPE html>
+  const html = article.guideBody
+    ? renderBuyingGuide(article, quoteHref, structuredData, escapeHtml)
+    : `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">

@@ -351,7 +351,18 @@ const articles = [
       ['Private-Label Packaging Brief', '/v2-preview/blog/private-label-packaging-brief/']
     ]
   },
-  ...buyingGuides
+  ...buyingGuides,
+  {
+    "slug": "resin-cabochons-for-hair-clips",
+    "category": "Hair Accessory Supplies",
+    "title": "How to Choose Resin Cabochons for Matching Hair Clips",
+    "seoTitle": "Resin Cabochons for Hair Clips | HAIBUCRAFT",
+    "description": "Check the flat back, hinge clearance and usable pair count before buying resin charms for hair clips. See how a 100-piece mix can yield 49 matching pairs.",
+    "summary": "Check the mounting surface and hinge clearance. Use a pair counter to see how many matching sets a mixed bag can supply.",
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "standalone": true
+  }
 ];
 
 const escapeHtml = (value) => value
@@ -375,6 +386,14 @@ const renderProductReferences = article => article.keychainReferences ? `<div da
 }).join('')}</div><p style="font-size:14px;color:var(--muted)">Pack references are separate from MOQ. Confirm current quantities, samples, charges and dispatch timing in your quotation.</p></div>` : '';
 
 for (const article of articles) {
+  // Standalone guides are authored in the preview tree and share the generated hub and routes.
+  if (article.standalone) {
+    const source = await readFile(path.join(blogRoot, article.slug, 'index.html'), 'utf8');
+    if (!source.includes('<h1 id="buyer-title">' + escapeHtml(article.title) + '</h1>')) {
+      throw new Error('Check the standalone guide heading for ' + article.slug);
+    }
+    continue;
+  }
   const previewPath = `/v2-preview/blog/${article.slug}/`;
   const quoteHref = `/v2-preview/quote/?source=${encodeURIComponent(article.inquirySource || 'blog')}&amp;article=${article.slug}&amp;landing_page=${encodeURIComponent(previewPath)}${article.inquiryCategory ? '&amp;category=' + encodeURIComponent(article.inquiryCategory) : ''}${article.inquirySku ? '&amp;product_code=' + encodeURIComponent(article.inquirySku) + '&amp;product=' + encodeURIComponent(article.inquiryName) + '&amp;image=' + encodeURIComponent(article.image.src) : ''}`;
   const video = article.video;
@@ -510,7 +529,7 @@ const hub = `<!DOCTYPE html>
       <div class="container">
         <div class="section-head"><span class="eyebrow">Buyer Resource Library</span><h2>${articles.length} guides for a more controlled wholesale project.</h2><p>Start with the decision or checkpoint that matches your current sourcing stage.</p></div>
         <div class="blog-guide-grid">
-          ${articles.map((article, index) => `<a class="blog-guide-card" href="/v2-preview/blog/${article.slug}/"><div><span>${String(index + 1).padStart(2, '0')}</span><small>${escapeHtml(article.category)}</small></div><h2>${escapeHtml(article.title)}</h2><p>${escapeHtml(article.description)}</p><strong>Read guide &rarr;</strong></a>`).join('\n          ')}
+          ${articles.map((article, index) => `<a class="blog-guide-card" href="/v2-preview/blog/${article.slug}/"><div><span>${String(index + 1).padStart(2, '0')}</span><small>${escapeHtml(article.category)}</small></div><h2>${escapeHtml(article.title)}</h2><p>${escapeHtml(article.standalone ? article.summary : article.description)}</p><strong>Read guide &rarr;</strong></a>`).join('\n          ')}
         </div>
       </div>
     </section>

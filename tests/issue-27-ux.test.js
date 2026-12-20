@@ -50,7 +50,8 @@ test('Inquiry UX requires a question and one contact, and enables optimized refe
   assert.match(quote, /id="formStatus" aria-live="polite" aria-atomic="true"/);
   assert.match(runtime, /submitButton\.textContent = 'Sending…'/);
   assert.match(runtime, /form\.setAttribute\('aria-busy', 'true'\)/);
-  assert.match(runtime, /Boolean\(fields\.sku \|\| productCode\)/);
+  assert.match(runtime, /const code = String\(fields\.sku \?\? productCode \?\? ''\)\.trim\(\)\.toUpperCase\(\)/);
+  assert.match(runtime, /has_product_code: Boolean\(code\)/);
   assert.match(runtime, /optimizeReferenceImage/);
   assert.match(runtime, /targetImageBytes = 650000/);
   assert.match(runtime, /renderImagePreviews/);

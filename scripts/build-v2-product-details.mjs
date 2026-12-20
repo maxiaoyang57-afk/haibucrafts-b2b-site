@@ -635,6 +635,106 @@ const syncDirectoryCounts = async () => {
 };
 
 const orderingQuestions = {
+  "RW979": {
+    "reviewedOn": "2026-12-20",
+    "question": "How many spotted dog flatbacks do I need for 150 pairs of hair clips?",
+    "selection": "Allow one dog per clip. For 150 pairs you need 300 pieces, or three 100-piece bags by count. For matching pairs, specify how many pairs you want in each color and ask whether pairs can be sorted before packing.",
+    "sampleQuestion": "Will the dog sit flat on my clip?",
+    "sampleAnswer": "RW979 measures 21 × 34 × 9 mm overall. The contact area can be smaller than the outline. Request a photo of the back next to a ruler and test a sample on the clip with the hinge fully open.",
+    "country": "United States",
+    "deliveryQuestion": "Can I compare loose and color-paired US orders?",
+    "delivery": "Send your ZIP code and the date you need the clips ready for assembly. Ask for the minimum order and dispatch estimate for each packing option, with freight and any pairing fee shown separately."
+  },
+  "RW26006": {
+    "reviewedOn": "2026-12-20",
+    "question": "Can I make 100 art kits with a brush, an easel and a paint mug in each?",
+    "selection": "You need 100 of each motif. Three 100-piece bags of RW26006 cover the total of 300 pieces only. Ask for a count by motif before treating the assortment as 100 complete sets.",
+    "sampleQuestion": "How much room should I allow on the backing card?",
+    "sampleAnswer": "The listed size is approximately 20 × 15 mm. Lay one sample of each design on the card, leaving space between the brush handle, the easel legs and the mug. Check the full layout in the intended sleeve.",
+    "country": "United States",
+    "deliveryQuestion": "How do I price a complete set delivered to a US studio?",
+    "delivery": "Give the studio ZIP code and class date. Request separate costs for sorting, packing and shipping. Divide the delivered total by the number of complete three-piece sets the supplier confirms."
+  },
+  "RW26050": {
+    "reviewedOn": "2026-12-20",
+    "question": "Can I order equal numbers of all twelve zodiac symbols?",
+    "selection": "For 20 sets of twelve, request 20 pieces per sign. The total is 240. Three 100-piece bags cover that count, but a mixed bag may leave some signs short. Confirm the available symbols and minimum per sign before ordering.",
+    "sampleQuestion": "Which measurement matters for a narrow label?",
+    "sampleAnswer": "RW26050 is listed at approximately 10 × 20 mm. Compare the broadest symbol with the blank space on the label and check its orientation with the lettering in place.",
+    "country": "United States",
+    "deliveryQuestion": "What should I include for US fulfillment?",
+    "delivery": "Send a breakdown by sign, the warehouse ZIP code and your labeling deadline. Ask whether separate labeled bags are available, how long sorting takes and what the freight estimate includes."
+  },
+  "RW26065": {
+    "reviewedOn": "2026-12-20",
+    "question": "How many pastry flatbacks will fill a miniature bakery display?",
+    "selection": "For 60 displays with five pieces each, plan on 300 pieces. That equals three 100-piece reference bags of RW26065 before allowances. Specify which bread and pastry shapes must appear on each tray.",
+    "sampleQuestion": "Will the pastries fit a shallow display shelf?",
+    "sampleAnswer": "The listed size is approximately 10 × 15 mm. It does not establish the raised height. Ask for a side view and try a sample under the shelf above before fixing the tray spacing.",
+    "country": "United States",
+    "deliveryQuestion": "How can I compare packing costs for US bakery kits?",
+    "delivery": "Request one price for loose bags and a second for five-piece portions if available. Include the ZIP code and assembly date. Compare freight, minimums and packing time on the same 300-piece basis."
+  },
+  "RW26023": {
+    "reviewedOn": "2026-12-20",
+    "question": "Will a cow cookie flatback fit beside a phone camera?",
+    "selection": "Trace the 25 × 35 mm outline of RW26023 on paper and place it beside the camera opening. Check the corners against the case rim. Use a sample to confirm the raised details clear the camera surround.",
+    "sampleQuestion": "How many bags cover a run of 180 cases?",
+    "sampleAnswer": "At one per case, two 100-piece bags provide 200 pieces. That leaves 20 before any samples or rejects. Approve the white icing and brown markings against the production sample.",
+    "country": "United States",
+    "deliveryQuestion": "What should a US case assembler request?",
+    "delivery": "Include your case model, a marked placement photo, ZIP code and assembly date. Ask for sample timing, the bulk minimum and a separate shipping estimate after sample approval."
+  },
+  "RW25729": {
+    "reviewedOn": "2026-12-20",
+    "question": "Can I specify a fruit and carrot mix for 80 craft kits?",
+    "selection": "For two strawberries, one peach and one carrot per kit, request 160 strawberries, 80 peaches and 80 carrots. Four 100-piece bags cover the 320-piece total by count. Confirm whether that exact mix is available.",
+    "sampleQuestion": "Do the three shapes fit the same compartment?",
+    "sampleAnswer": "RW25729 is listed at approximately 21 × 24 mm. Ask for each outline beside a ruler. Test the carrot tip and the wider peach in the same insert before ordering the tray.",
+    "country": "United States",
+    "deliveryQuestion": "What affects the price per kit shipped to the US?",
+    "delivery": "Provide your receiving ZIP code and required arrival date. Compare loose mixed bags with a sorted quote including any extra packing time. Count only sets that meet your requested ratio."
+  },
+  "RW26410": {
+    "reviewedOn": "2026-12-20",
+    "question": "How many bags of miniature white cats do I need for 150 displays?",
+    "selection": "RW26410 has a reference pack of 200 figurines. Two per display requires 300 cats, so two full bags supply 400 pieces. If each display needs two different poses, confirm the counts by pose first.",
+    "sampleQuestion": "How can I check whether the cats fit on a miniature shelf?",
+    "sampleAnswer": "The listed size is approximately 29 × 23 mm. Ask for the footprint and height of each pose. Test the tallest figure under the shelf and the widest base near its edge.",
+    "country": "United States",
+    "deliveryQuestion": "How should I compare freight for US display orders?",
+    "delivery": "Ask for carton dimensions and gross weight for two bags, then request a freight quote to your ZIP code. Include the display setup date and confirm the minimum quantity for selected poses."
+  },
+  "RW26064": {
+    "reviewedOn": "2026-12-20",
+    "question": "What should I check before ordering blue butterfly pendants for gift tags?",
+    "selection": "RW26064 measures 38 × 39 mm overall. Ask for a close view of the attachment point and its clear opening before choosing cord or rings. Test the actual connector and check how the butterfly hangs against the printed tag.",
+    "sampleQuestion": "How many pendants do I need for 250 tags?",
+    "sampleAnswer": "One butterfly per tag takes 250 pieces. Three 100-piece bags provide 300 pendants. Confirm which fittings, if any, are included and list extra hardware separately.",
+    "country": "United States",
+    "deliveryQuestion": "How do I request US delivery for a tagging run?",
+    "delivery": "Send the destination ZIP code and tag assembly deadline. Ask for separate sample and bulk dispatch dates and a freight estimate for the approved pendant and hardware selection."
+  },
+  "RW25947": {
+    "reviewedOn": "2026-12-20",
+    "question": "How much space should I allow for a miniature Christmas tree?",
+    "selection": "RW25947 is listed at 29 × 26 × 26 mm. For a winter village, check the tree inside the closed display box, including the base and any protective insert. Ask for an upright photo with a ruler to confirm orientation.",
+    "sampleQuestion": "How many trees will cover 75 winter scenes?",
+    "sampleAnswer": "Three per scene requires 225 trees. Three 100-piece bags give 300 pieces before losses. Send a color reference if every scene needs the same combination of translucent pastels.",
+    "country": "United States",
+    "deliveryQuestion": "How should I plan a US seasonal delivery?",
+    "delivery": "Work back from the date your displays must be assembled. Supply that date and a ZIP code, then request the sample review period, packing time, dispatch date and estimated transit separately."
+  },
+  "RW25988": {
+    "reviewedOn": "2026-12-20",
+    "question": "Can I use the same Christmas flatback mix on two sizes of card?",
+    "selection": "RW25988 spans 15–30 mm. Check the smallest card against the largest design. If the usable area is under 30 mm, ask which motifs fit and whether smaller pieces can be separated.",
+    "sampleQuestion": "How many bags do I need for 120 two-piece cards?",
+    "sampleAnswer": "The order needs 240 pieces. Three 100-piece mixed bags supply 300 by count. A fixed pairing on every card requires 120 of each selected design. Ask for the actual mix before planning a matching run.",
+    "country": "United States",
+    "deliveryQuestion": "How do I quote a US holiday card order by usable quantity?",
+    "delivery": "Send your maximum usable size, required pairs, ZIP code and card assembly date. Ask whether size sorting changes the minimum or dispatch time, and compare the cost including freight per finished card."
+  },
   "RW1917": {
     "reviewedOn": "2026-12-12",
     "question": "How many bags of dessert resin flatbacks do I need for 250 four-piece kits?",

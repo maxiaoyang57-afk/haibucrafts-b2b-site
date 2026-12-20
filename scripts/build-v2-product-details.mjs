@@ -635,6 +635,106 @@ const syncDirectoryCounts = async () => {
 };
 
 const orderingQuestions = {
+  "YX4138": {
+    "reviewedOn": "2026-12-20",
+    "question": "How much strawberry sprinkle mix should I request for 200 slime kits?",
+    "selection": "At 5 g per kit, 200 portions use 1,000 g before filling loss. That matches two 500 g reference bags of YX4138 by weight. Ask for separate prices for loose mix and 200 sealed 5 g portions, subject to packing approval.",
+    "sampleQuestion": "Will every portion show a strawberry?",
+    "sampleAnswer": "The mix includes strawberry slices and pink and clear pieces. Weigh several trial portions and count visible strawberries in each. If every kit needs a strawberry, ask about sorting and confirm the largest piece and the materials of the accents.",
+    "deliveryQuestion": "What should a US kit-packing quote cover?",
+    "delivery": "Give your ZIP code and kit assembly date. Ask for the minimum order, sample timing, sealing charge, dispatch date and transit estimate for each format.",
+    "country": "United States"
+  },
+  "YX3318": {
+    "reviewedOn": "2026-12-20",
+    "question": "How do I split a bulk candy corn mix across two fall craft projects?",
+    "selection": "For 100 dry shaker kits at 2 g each and 60 slime kits at 5 g each, plan for 200 g plus 300 g. This uses the full 500 g reference pack of YX3318 before sampling or filling loss. Allow extra for your trial run.",
+    "sampleQuestion": "Will the same mix work in both kits?",
+    "sampleAnswer": "Check the widest candy corn piece against the shaker opening and confirm thickness against the cavity depth. Weigh a separate slime portion to check how many motifs remain visible. The mix ratio and dimensions need confirmation.",
+    "deliveryQuestion": "Can I get one US shipment with two portion sizes?",
+    "delivery": "List the two pouch counts and net weights separately. Include the ZIP code and fall launch date. Request minimums, labeling costs and a packing schedule for each size before choosing a ship date.",
+    "country": "United States"
+  },
+  "YX693": {
+    "reviewedOn": "2026-12-20",
+    "question": "How much pink strawberry clay do I need for a mixed fruit kit?",
+    "selection": "If a 5 g sachet contains 2 g of YX693 and 3 g of other fruit designs, 200 kits need 400 g of strawberries and 600 g of the other designs. A 500 g reference bag of YX693 leaves 100 g before any loss.",
+    "sampleQuestion": "How do I keep the strawberry design visible?",
+    "sampleAnswer": "Try the 5 mm pink slices against your actual slime color. Compare a weighed portion placed on top with the same weight folded into the base. Use the preferred sample to specify a topping or a separate pouch.",
+    "deliveryQuestion": "How should I request the strawberry portion for US delivery?",
+    "delivery": "State whether you want loose strawberry slices or a prepared blend. Send the other product codes, weight by design, ZIP code and packing deadline. Ask for minimums and dispatch timing for each option.",
+    "country": "United States"
+  },
+  "YX3392": {
+    "reviewedOn": "2026-12-20",
+    "question": "Can I divide lime slices among three different slime batches?",
+    "selection": "For 60, 75 and 90 jars at 2 g of YX3392 per jar, allocate 120 g, 150 g and 180 g. The 450 g total leaves 50 g from a 500 g reference bag before handling loss.",
+    "sampleQuestion": "How can I approve the green lime pattern across batches?",
+    "sampleAnswer": "Check the white radial detail on the 5 mm slices against each base color. Keep a labeled sample from each batch so the team can compare appearance at the same fill weight.",
+    "deliveryQuestion": "How do I quote three labeled lots for a US workshop?",
+    "delivery": "Give the three weights, lot labels, delivery ZIP code and first workshop date. Ask whether separate weighing is available and compare the minimum order, fees and dispatch timing with a loose bag.",
+    "country": "United States"
+  },
+  "YX241": {
+    "reviewedOn": "2026-12-20",
+    "question": "Can I specify equal background colors for daisy sprinkle packs?",
+    "selection": "YX241 has white daisies on colored discs. A 500 g reference bag describes total weight. For four equal color groups in 400 g of material, request 100 g per agreed background color and confirm whether sorting is possible.",
+    "sampleQuestion": "How do I check a daisy assortment before ordering?",
+    "sampleAnswer": "Ask for a sample of the 5 mm discs laid out by background color. Review the yellow centers and white petals through the intended pouch. Agree whether color balance is assessed by weight or by piece count.",
+    "deliveryQuestion": "What should I compare for a US craft assortment?",
+    "delivery": "Request the available mix and a color-sorted quote for the same total weight. Include your ZIP code and assembly date. Check minimums per color, sorting fees and time to dispatch.",
+    "country": "United States"
+  },
+  "YX219": {
+    "reviewedOn": "2026-12-20",
+    "question": "How do I size a watermelon refill for two jar sizes?",
+    "selection": "For 80 small jars at 2 g and 80 large jars at 4 g, plan for 160 g and 320 g of YX219. The 480 g total leaves 20 g from a 500 g reference bag before loss. Weigh the first few fills to check the allowance.",
+    "sampleQuestion": "Will the wedge fit a narrow refill pouch?",
+    "sampleAnswer": "The pink watermelon slices are listed at 5 × 6 mm. Test a few wedges together through the actual filling funnel and check the seal area for trapped pieces. Confirm thickness separately.",
+    "deliveryQuestion": "How do I price two refill formats for a US store?",
+    "delivery": "Send the two pouch counts, fill weights and label files for review with a ZIP code and required arrival date. Ask for minimums, packing time and freight for each format.",
+    "country": "United States"
+  },
+  "YX251": {
+    "reviewedOn": "2026-12-20",
+    "question": "How much cloud mix goes into a two-pouch craft kit?",
+    "selection": "Two 1 g cloud pouches per kit require 400 pouches for 200 kits. The net requirement is 400 g of YX251, leaving 100 g from a 500 g reference bag before loss. Ask whether this small fill weight is available.",
+    "sampleQuestion": "Can I pair clouds by color?",
+    "sampleAnswer": "The mixed-color clouds measure 1 × 3 × 5 mm. Empty both trial pouches side by side. If a matching pair matters, specify the two colors and ask about sorting. Equal weights alone cannot guarantee a color match.",
+    "deliveryQuestion": "What does a US quote for paired pouches need?",
+    "delivery": "List the kit count and the total pouch count separately. Supply the pairing rule, ZIP code and assembly date. Request the minimum run, sample timing and dispatch estimate for paired and loose options.",
+    "country": "United States"
+  },
+  "YX247": {
+    "reviewedOn": "2026-12-20",
+    "question": "Should I order 5 mm or 10 mm envelopes for shaker cards?",
+    "selection": "YX247 lists two size options. Request a separate sample of each and check the opening, frame and viewing window. A 500 g reference bag does not establish a split between sizes. Specify your preferred size on each quote line.",
+    "sampleQuestion": "How do I estimate the weight after choosing a size?",
+    "sampleAnswer": "Weigh the envelope slices used in ten approved cards and divide by ten. If they weigh 15 g in total, 200 cards need about 300 g before loss. Repeat the test if you switch sizes.",
+    "deliveryQuestion": "How should I compare both sizes for US delivery?",
+    "delivery": "Ask for separate minimums, sample availability and dispatch estimates for each size. Include the card assembly deadline and ZIP code so you can compare delivered cost per finished card.",
+    "country": "United States"
+  },
+  "YX130": {
+    "reviewedOn": "2026-12-20",
+    "question": "How can I measure tiny sesame-shaped clay decorations for a kit run?",
+    "selection": "Weigh a group of trial portions if one portion is too light for your scale. For example, 20 portions totaling 8 g average 0.4 g each. At that rate 500 kits use 200 g before loss. YX130 has a 500 g reference bag.",
+    "sampleQuestion": "Will small pieces stay inside a sample pouch?",
+    "sampleAnswer": "The decorative slices are approximately 2 × 1 × 0.5 mm. Check the corners and seal after a handling trial. If you use a blend, inspect portions from the beginning and end of the run for settling.",
+    "deliveryQuestion": "Can I request small portions for a US order?",
+    "delivery": "Give the target net weight, acceptable variation, number of pouches, ZIP code and delivery date. Confirm filling feasibility, minimum quantity and packing time before pricing individual portions.",
+    "country": "United States"
+  },
+  "YX625": {
+    "reviewedOn": "2026-12-20",
+    "question": "How much red heart topping should I set aside for a two-jar gift set?",
+    "selection": "If each jar needs 2 g, 100 two-jar sets use 400 g of YX625. A 500 g reference bag leaves 100 g before filling loss. Compare one 4 g pouch per set with two 2 g pouches if buyers will decorate jars separately.",
+    "sampleQuestion": "Will both jars show the same number of hearts?",
+    "sampleAnswer": "The red hearts measure 5 mm and have a white inner outline. Set two trial jars side by side. If an exact count is important, ask for counted portions and confirm feasibility before approving the pack.",
+    "deliveryQuestion": "How do I quote the two packaging options for a US launch?",
+    "delivery": "Request 100 shared pouches or 200 individual pouches as alternatives. Give your ZIP code and arrival deadline. Compare minimum quantities, sample dates and freight for the same 400 g net requirement.",
+    "country": "United States"
+  },
   "RW979": {
     "reviewedOn": "2026-12-20",
     "question": "How many spotted dog flatbacks do I need for 150 pairs of hair clips?",

@@ -28,13 +28,22 @@ test('homepage identifies the HAIBUCRAFT website and organization', async () => 
 test('all buyer guides show matching author and scope-review information', async () => {
   const blogRoot = path.join(previewRoot, 'blog');
   const directories = (await readdir(blogRoot, { withFileTypes: true })).filter((entry) => entry.isDirectory());
-  assert.equal(directories.length, 27);
+  assert.equal(directories.length, 28);
 
   for (const directory of directories) {
     const html = await read(path.join('blog', directory.name, 'index.html'));
     const posting = structuredData(html).find((entry) => entry['@type'] === 'BlogPosting');
     assert.equal(posting?.author?.name, 'HAIBUCRAFT Buyer Resources');
     assert.equal(posting?.author?.url, 'https://www.haibucrafts.com/about/editorial-policy/');
+    if (directory.name === 'resin-cabochons-for-hair-clips') {
+      assert.equal(posting.reviewedBy, undefined);
+      assert.equal(posting.datePublished, '2026-12-20');
+      assert.equal(posting.dateModified, '2026-12-20');
+      assert.ok(html.includes('By <a href="/v2-preview/about/editorial-policy/">HAIBUCRAFT Buyer Resources</a>'));
+      assert.ok(html.includes('<time datetime="2026-12-20">December 20, 2026</time>'));
+      assert.doesNotMatch(html, /Scope reviewed by/);
+      continue;
+    }
     if (['sequin-size-chart-shaker-cards', 'bulk-polymer-clay-sprinkles-kit-packing'].includes(directory.name)) {
       assert.equal(posting.reviewedBy, undefined);
       assert.equal(posting.datePublished, '2026-12-17');

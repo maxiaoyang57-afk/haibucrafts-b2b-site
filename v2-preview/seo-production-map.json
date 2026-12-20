@@ -146,7 +146,7 @@
       "description": "Read practical HAIBUCRAFT guides about wholesale product briefs, sample approval, packaging, quality checkpoints and custom sourcing.",
       "type": "website",
       "index": true,
-      "lastModified": "2026-12-17"
+      "lastModified": "2026-12-20"
     },
     {
       "previewPath": "/v2-preview/products/polymer-clay-slices/yx053-dragon-fruit-polymer-clay-slices-for-bulk-craft-sourcing-yx053/",
@@ -12303,6 +12303,16 @@
       "type": "article",
       "index": true,
       "lastModified": "2026-12-17",
+      "generatedBlog": true
+    },
+    {
+      "previewPath": "/v2-preview/blog/resin-cabochons-for-hair-clips/",
+      "productionPath": "/blog/resin-cabochons-for-hair-clips/",
+      "title": "Resin Cabochons for Hair Clips | HAIBUCRAFT",
+      "description": "Check the flat back, hinge clearance and usable pair count before buying resin charms for hair clips. See how a 100-piece mix can yield 49 matching pairs.",
+      "type": "article",
+      "index": true,
+      "lastModified": "2026-12-20",
       "generatedBlog": true
     },
     {

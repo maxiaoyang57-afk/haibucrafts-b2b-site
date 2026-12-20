@@ -51,12 +51,20 @@ test('SEO map sitemap and AI discovery expose the sprinkles collection', async (
   const map=JSON.parse(await readFile(path.join(root,'v2-preview','seo-production-map.json'),'utf8'));
   const route=map.routes.find(row=>row.productionPath==='/products/polymer-clay-slices-wholesale/polymer-clay-sprinkles-wholesale/');
   assert.ok(route);
+  assert.match(route.description, /10 bulk polymer clay sprinkle designs/);
+  for (const file of [production,preview]) {
+    const page = await readFile(path.join(root, file), 'utf8');
+    assert.ok(page.includes(route.description));
+    assert.ok(page.includes('200 kits at 2 g each, plan on 400 g before handling loss'));
+    assert.ok(page.includes('Confirm available pack sizes, minimum order and lead time by product code'));
+    assert.ok(page.includes('"dateModified":"' + route.lastModified + '"'));
+  }
   assert.equal(route.title,'Bulk Polymer Clay Sprinkles for Slime & Crafts | HAIBUCRAFT');
-  assert.equal(route.lastModified,'2026-11-29');
+  assert.equal(route.lastModified,'2026-12-20');
 
   for(const relative of ['sitemap.xml',path.join('v2-preview','production-config','sitemap.xml')]){
     const xml=await readFile(path.join(root,relative),'utf8');
-    assert.ok(xml.includes(`<loc>${canonical}</loc><lastmod>2026-11-29</lastmod>`));
+    assert.ok(xml.includes(`<loc>${canonical}</loc><lastmod>2026-12-20</lastmod>`));
   }
   for(const relative of ['llms.txt',path.join('v2-preview','production-config','llms.txt')]){
     const txt=await readFile(path.join(root,relative),'utf8');

@@ -7,13 +7,13 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const previewRoot = path.join(root, 'v2-preview');
 
-test('blog library publishes twenty-seven linked buyer resources', async () => {
+test('blog library publishes twenty-eight linked buyer resources', async () => {
   const seoMap = JSON.parse(await readFile(path.join(previewRoot, 'seo-production-map.json'), 'utf8'));
   const routes = seoMap.routes.filter((route) => route.generatedBlog);
-  assert.equal(routes.length, 27);
+  assert.equal(routes.length, 28);
 
   const hub = await readFile(path.join(previewRoot, 'blog', 'index.html'), 'utf8');
-  assert.equal((hub.match(/class="blog-guide-card"/g) || []).length, 27);
+  assert.equal((hub.match(/class="blog-guide-card"/g) || []).length, 28);
 
   for (const route of routes) {
     const relative = route.previewPath.slice('/v2-preview/'.length);
@@ -24,7 +24,15 @@ test('blog library publishes twenty-seven linked buyer resources', async () => {
     assert.match(html, /"@type":"BlogPosting"/);
     const slug = path.basename(relative);
     const interactive = ['sequin-size-chart-shaker-cards', 'bulk-polymer-clay-sprinkles-kit-packing'].includes(slug);
-    if (interactive) {
+    if (slug === 'resin-cabochons-for-hair-clips') {
+      assert.ok(html.includes('<article class="buyer-note"'));
+      assert.ok(html.includes('<output aria-live="polite">49 identical pairs'));
+      assert.ok(html.includes('src="/v2-preview/assets/hair-clip-pairs.js"'));
+      await access(path.join(previewRoot, 'assets/hair-clip-pairs.js'));
+      assert.ok(hub.includes(route.previewPath));
+      assert.ok(html.includes('rw979-spotted-dog-resin-flatbacks-rw979/'));
+      assert.ok(html.includes('rw1917-dessert-resin-flatback-mix-in-100-piece-bags/'));
+    } else if (interactive) {
       assert.ok(html.includes('<article class="guide-math"'));
       assert.ok(html.includes('<div class="gdm-copy">'));
       assert.ok(html.includes('src="/v2-preview/assets/buying-guides-20261217.js"'));

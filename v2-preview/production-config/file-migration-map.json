@@ -8590,6 +8590,13 @@
       "generatedBlog": true
     },
     {
+      "source": "v2-preview/blog/resin-cabochons-for-hair-clips/index.html",
+      "destination": "blog/resin-cabochons-for-hair-clips/index.html",
+      "action": "create",
+      "productionPath": "/blog/resin-cabochons-for-hair-clips/",
+      "generatedBlog": true
+    },
+    {
       "source": "v2-preview/quote/index.html",
       "destination": "request-quote/index.html",
       "action": "create",

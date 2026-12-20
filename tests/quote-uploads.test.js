@@ -199,3 +199,49 @@ test('free-form product and packaging input is not forwarded to analytics', asyn
     assert.equal(properties.packing_option, 'custom_or_unspecified');
   }
 });
+
+test('accepted single products use only published codes and applicable pack labels', async () => {
+  const codes = [
+    'MA084', 'MA175', 'RW002589', 'RW003012', 'RW21099', 'RW22731', 'RW25453',
+    'RW25729', 'RW25935', 'RW25947', 'RW25988', 'RW26006', 'RW26023', 'RW26030',
+    'RW26050', 'RW26064', 'RW26065', 'RW26066', 'RW26070', 'RW26410', 'RW26435',
+    'RW979', 'SLM10001', 'SLM10008', 'SLM10009', 'SLM10012', 'SLM10014', 'SLM10123',
+    'SLM26529', 'YX130', 'YX165', 'YX198', 'YX219', 'YX231', 'YX241',
+    'YX247', 'YX251', 'YX252', 'YX265', 'YX3130', 'YX318', 'YX320',
+    'YX3318', 'YX3392', 'YX4137', 'YX4138', 'YX421', 'YX625', 'YX693',
+  ];
+  const catalog = JSON.parse(await readFile(new URL('../assets/v2/product-catalog.json', import.meta.url), 'utf8'));
+  const published = new Set(catalog.products.map(product => product.sku));
+  for (const sku of codes) {
+    assert.ok(published.has(sku), sku);
+    const f = await fixture({ fields: { sku, packaging: '500 g/bag' } });
+    await f.submit();
+    assert.deepEqual(f.events.map(([name]) => name), ['generate_lead']);
+    const props = f.events[0][1];
+    assert.equal(props.product_code, sku);
+    assert.equal(props.packing_option, ['MA084', 'MA175'].includes(sku) ? '500 g/bag' : 'custom_or_unspecified');
+  }
+});
+
+test('mixed and unknown codes stay private and a suppressed response never counts as a lead', async () => {
+  for (const sku of ['RW979, YX4138', 'MA084 private', 'YX0000000']) {
+    const f = await fixture({ fields: { sku, packaging: '500 g/bag' } });
+    await f.submit();
+    assert.equal(f.events[0][1].product_code, 'other_or_mixed');
+    assert.equal(f.events[0][1].packing_option, 'custom_or_unspecified');
+  }
+  const f = await fixture({ fields: { sku: 'MA084' }, response: () => ({ ok: true, json: async () => ({ ok: true, suppressed: true }) }) });
+  await f.submit();
+  assert.equal(f.events.length, 0);
+});
+
+test('buyer changes to the product field override the original link for reporting', async () => {
+  for (const [sku, expected] of [['', 'other_or_mixed'], [' rw979 ', 'RW979']]) {
+    const f = await fixture({ search: '?product_code=MA084', fields: { sku, packaging: '500 g/bag' } });
+    await f.submit();
+    assert.equal(f.events.length, 1);
+    assert.equal(f.events[0][1].product_code, expected);
+    assert.equal(f.events[0][1].has_product_code, Boolean(sku.trim()));
+    assert.equal(f.events[0][1].packing_option, 'custom_or_unspecified');
+  }
+});

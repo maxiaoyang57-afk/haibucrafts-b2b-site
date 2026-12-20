@@ -201,8 +201,21 @@
         const note = element('p', '', 'Review up to 20 products. Quantities are optional; pricing, MOQ and packing will be confirmed by our sales team. No payment is collected.');
         listElement = element('ul', 'quote-list-items');
         const browse = element('a', 'btn btn-light', 'Continue browsing products'); browse.href = `${ROOT}products/`;
-        section.append(heading, note, listElement, browse);
+        const help = element('p', 'quote-list-return');
+        // The current form owns the buyer's unsent details. Only SKU and quantity
+        // are shared between tabs, through the existing quote-list storage.
+        if (!storageNote && storage) {
+          browse.target = '_blank';
+          browse.rel = 'noopener';
+          browse.textContent = 'Continue browsing products (new tab)';
+          help.textContent = 'Add more products in the new tab, then return here to finish your request. Your delivery details stay in this tab.';
+        } else {
+          help.textContent = 'This list is saved in this tab only. Copy your notes before leaving this form.';
+        }
+        section.append(heading, note, listElement, browse, help);
         form.prepend(section);
+        const timing = form.querySelector('[name="target_delivery_date"]')?.closest('details');
+        if (timing) timing.open = true;
       }
       render();
       window.addEventListener('storage', event => {

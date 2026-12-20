@@ -474,16 +474,28 @@
       if (!response.ok || payload.ok !== true) throw new Error(payload.message || 'Inquiry could not be sent.');
       try {
         if (payload.suppressed !== true && typeof window.HAIBU_TRACK === 'function') {
+          // Never pass arbitrary buyer-entered product names or packing instructions to analytics.
+          const knownCodes = new Set([
+            'MA084', 'MA175', 'RW002589', 'RW003012', 'RW21099', 'RW22731', 'RW25453',
+            'RW25729', 'RW25935', 'RW25947', 'RW25988', 'RW26006', 'RW26023', 'RW26030',
+            'RW26050', 'RW26064', 'RW26065', 'RW26066', 'RW26070', 'RW26410', 'RW26435',
+            'RW979', 'SLM10001', 'SLM10008', 'SLM10009', 'SLM10012', 'SLM10014', 'SLM10123',
+            'SLM26529', 'YX130', 'YX165', 'YX198', 'YX219', 'YX231', 'YX241',
+            'YX247', 'YX251', 'YX252', 'YX265', 'YX3130', 'YX318', 'YX320',
+            'YX3318', 'YX3392', 'YX4137', 'YX4138', 'YX421', 'YX625', 'YX693',
+          ]);
+          const code = String(fields.sku ?? productCode ?? '').trim().toUpperCase();
+          const singleCode = !quoteListMode && knownCodes.has(code) ? code : 'other_or_mixed';
+          const sequinBag = (singleCode === 'MA084' || singleCode === 'MA175') && fields.packaging === '500 g/bag';
           const leadEventProperties = {
             source: String(fields.attribution_source || inquiryAttribution.attribution_source).slice(0, 80),
             channel: String(fields.attribution_channel || inquiryAttribution.attribution_channel).slice(0, 80),
             context: String(fields.lead_context || contextSource).slice(0, 80),
             category: String(fields.category || category || 'unspecified').slice(0, 80),
             landing_page: String(fields.first_landing_page || landingPage).slice(0, 180),
-            has_product_code: Boolean(fields.sku || productCode),
-            product_code: !quoteListMode && /^SLM(?:26529|10009|10014|10001|10012|10008|10123)$/.test(String(fields.sku || productCode))
-              ? String(fields.sku || productCode) : 'other_or_mixed',
-            packing_option: /^(5|10|20|30|50) g\/bag$/.test(String(fields.packaging || ''))
+            has_product_code: Boolean(code),
+            product_code: singleCode,
+            packing_option: sequinBag || /^(5|10|20|30|50) g\/bag$/.test(String(fields.packaging || ''))
               ? String(fields.packaging) : 'custom_or_unspecified',
             source_page: String(inquiryAttribution.source_page || '').split(/[?#]/)[0].slice(0, 180),
             quote_item_count: quoteItems.length,

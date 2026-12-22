@@ -7,13 +7,13 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const previewRoot = path.join(root, 'v2-preview');
 
-test('blog library publishes twenty-eight linked buyer resources', async () => {
+test('blog library publishes twenty-nine linked buyer resources', async () => {
   const seoMap = JSON.parse(await readFile(path.join(previewRoot, 'seo-production-map.json'), 'utf8'));
   const routes = seoMap.routes.filter((route) => route.generatedBlog);
-  assert.equal(routes.length, 28);
+  assert.equal(routes.length, 29);
 
   const hub = await readFile(path.join(previewRoot, 'blog', 'index.html'), 'utf8');
-  assert.equal((hub.match(/class="blog-guide-card"/g) || []).length, 28);
+  assert.equal((hub.match(/class="blog-guide-card"/g) || []).length, 29);
 
   for (const route of routes) {
     const relative = route.previewPath.slice('/v2-preview/'.length);
@@ -52,6 +52,12 @@ test('blog library publishes twenty-eight linked buyer resources', async () => {
       'strawberry-polymer-clay-slices-wholesale': 'strawberry-slices-blog',
       'polymer-clay-slice-buying-guide': 'polymer-liquid-samples'
     };
+    if (slug === 'how-to-choose-bulk-slime-supplies') {
+      assert.ok(hub.includes(route.previewPath));
+      assert.ok(html.includes('200 standard bags'));
+      assert.ok(html.includes('yx053-dragon-fruit-polymer-clay-slices-for-bulk-craft-sourcing-yx053/'));
+      assert.ok(html.includes('slm26529-wholesale-christmas-slime-filler-mix-with-polymer-clay-sprinkles-resin-gingerbread-charms/'));
+    }
     if (slug === 'flower-slime-add-ins') {
       assert.match(html, /product_code=SLM10008/);
       assert.match(html, /120 large flowers plus 240 g/);

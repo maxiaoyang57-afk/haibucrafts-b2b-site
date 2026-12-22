@@ -362,6 +362,17 @@ const articles = [
     "datePublished": "2026-12-20",
     "dateModified": "2026-12-20",
     "standalone": true
+  },
+  {
+    "slug": "how-to-choose-bulk-slime-supplies",
+    "category": "Slime Supplies",
+    "title": "How to Choose Bulk Slime Supplies for a 200-Jar Run",
+    "seoTitle": "How to Choose Bulk Slime Supplies | HAIBUCRAFT",
+    "description": "Compare loose clay sprinkles and prepacked slime charms. Use a 200-jar example to check portion weight, count key pieces and approve a packing sample.",
+    "summary": "Will one bag cover 200 jars? Check sprinkle weight, charm count and what happens when the scoop runs a little heavy.",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "standalone": true
   }
 ];
 

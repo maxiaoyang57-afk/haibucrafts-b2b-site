@@ -146,7 +146,7 @@
       "description": "Read practical HAIBUCRAFT guides about wholesale product briefs, sample approval, packaging, quality checkpoints and custom sourcing.",
       "type": "website",
       "index": true,
-      "lastModified": "2026-12-20"
+      "lastModified": "2026-12-22"
     },
     {
       "previewPath": "/v2-preview/products/polymer-clay-slices/yx053-dragon-fruit-polymer-clay-slices-for-bulk-craft-sourcing-yx053/",
@@ -12313,6 +12313,16 @@
       "type": "article",
       "index": true,
       "lastModified": "2026-12-20",
+      "generatedBlog": true
+    },
+    {
+      "previewPath": "/v2-preview/blog/how-to-choose-bulk-slime-supplies/",
+      "productionPath": "/blog/how-to-choose-bulk-slime-supplies/",
+      "title": "How to Choose Bulk Slime Supplies | HAIBUCRAFT",
+      "description": "Compare loose clay sprinkles and prepacked slime charms. Use a 200-jar example to check portion weight, count key pieces and approve a packing sample.",
+      "type": "article",
+      "index": true,
+      "lastModified": "2026-12-22",
       "generatedBlog": true
     },
     {

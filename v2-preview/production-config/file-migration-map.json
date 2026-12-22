@@ -8597,6 +8597,13 @@
       "generatedBlog": true
     },
     {
+      "source": "v2-preview/blog/how-to-choose-bulk-slime-supplies/index.html",
+      "destination": "blog/how-to-choose-bulk-slime-supplies/index.html",
+      "action": "create",
+      "productionPath": "/blog/how-to-choose-bulk-slime-supplies/",
+      "generatedBlog": true
+    },
+    {
       "source": "v2-preview/quote/index.html",
       "destination": "request-quote/index.html",
       "action": "create",

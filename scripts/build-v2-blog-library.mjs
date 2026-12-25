@@ -23,9 +23,9 @@ const articles = [
   {
     "slug": "spring-shaker-card-sequin-mixes",
     "category": "Seasonal Paper Crafts",
-    "title": "Spring Shaker Card Sequins for Valentine’s Day, Easter and Mother’s Day",
-    "seoTitle": "Spring Shaker Card Sequins for Three Holidays | HAIBU",
-    "description": "Pair pastel hearts, butterflies and round confetti for three spring shaker cards. Test a gift tag, check sequin movement and plan a wholesale order.",
+    "title": "Shaker Card Supplies and Craft Sequins for Spring Holidays",
+    "seoTitle": "Shaker Card Supplies and Craft Sequins for Spring | HAIBU",
+    "description": "Choose craft sequins for Valentine’s Day, Easter and Mother’s Day shaker cards. Test how the pieces move and estimate bulk quantities for a print run.",
     "datePublished": "2026-12-25",
     "dateModified": "2026-12-25",
     "lastReviewed": "December 25, 2026",
@@ -34,8 +34,8 @@ const articles = [
     "inquiryCategory": "sequins-glitter-confetti",
     "inquirySku": "MA602",
     "inquiryName": "Pastel Mini Heart Sequins",
-    "dek": "Hold a shaker card upright. Where do the sequins settle? That little pile along the bottom edge can frame a message, hide a name or turn into a patch of spring flowers. Design for that first view.",
-    "introduction": "A stationery shop can use the same window and backing stock for three spring releases. Start with a sample of MA274 round confetti. Change the printed scene and choose a second shape for each occasion. Keep the two supplies in separate bags while you test. That way, a single scoop of rounds can serve all three designs.",
+    "dek": "Stand a shaker card upright before you seal it. Do the hearts settle inside the printed envelope, or do they cover the greeting? A quick test with a paper mock-up can save a stationery shop an entire print run.",
+    "introduction": "If you’re buying card making supplies for three spring collections, start with one window shape, one backing stock and a sample of MA274 round confetti. Change the printed scene and the second shape for each holiday. Keep the shapes in separate bags until you’ve tested how they move together.",
     "image": {
       "src": "/assets/images/products/pastel-mini-heart-sequins.webp",
       "width": 1000,
@@ -46,7 +46,7 @@ const articles = [
     "sections": [
       [
         "Valentine’s Day • A pocket full of hearts",
-        "Print an open envelope near the lower edge of the window. Put a few MA602 pastel heart sequins inside the chamber, then add MA274 rounds a pinch at a time. Tap the card on the table. The hearts should settle inside the printed envelope with the greeting still visible above it.",
+        "For a Valentine confetti mix, pair MA602 pastel heart sequins with MA274 rounds. Print an open envelope near the bottom of the window. Add the hearts first, then sprinkle in the rounds a pinch at a time. Tap the card on the table. Stop adding rounds while the hearts still sit below the greeting.",
         {
           "id": "hearts",
           "paragraph": "For a matching gift tag, trace the smaller opening on paper first. Lay a heart in its narrowest corner. If it turns sideways and catches, try a wider opening or place one heart on the outside as a fixed accent."
@@ -54,7 +54,7 @@ const articles = [
       ],
       [
         "Easter • Butterflies over an egg hunt",
-        "Print three eggs in the grass across the bottom of the backing card. Use MA601 pastel butterfly confetti above them and just enough rounds to scatter between the eggs. Leave the top half of the window open so a butterfly has room to travel when you tilt the card.",
+        "For an Easter shaker card, print three eggs in the grass along the bottom edge. Add MA601 pastel butterfly confetti and just enough rounds to scatter between the eggs. Leave the upper half of the window clear so the butterflies have room to travel when you tilt the card.",
         {
           "id": "easter",
           "image": {
@@ -77,7 +77,7 @@ const articles = [
       ],
       [
         "How much shaker filler goes in each card?",
-        "Build two identical windows. Put the same number of hearts into both. Add one small scoop of rounds to the first and two to the second. Tilt each card left, right and upright. Pick the lighter fill if both show the message and the shapes travel freely.",
+        "Make two test cards with the same paper, clear film and spacer depth. Place the same number of hearts in both. Add one small scoop of rounds to the first and two to the second. Tilt each card left, right and upright. Choose the lighter fill if the sequins move freely and the greeting stays visible in both samples.",
         {
           "id": "trial",
           "image": {
@@ -91,11 +91,11 @@ const articles = [
         }
       ],
       [
-        "How to order wholesale sequins for the next print run",
-        "Send the supplier a photo of the upright card, a short tilt video and the inside width and depth of the window. Give each product code its own quantity. Ask about available colors, sample packs, minimums and delivery to your postal code before setting a launch date.",
+        "How to order bulk sequins for a print run",
+        "When you request a quote for wholesale sequins, send a photo of the upright card, a short tilt video and the inside width and depth of the window. List each design separately. For example, a run of 150 Easter cards with two butterflies per card needs 300 butterflies in addition to the 90 g of rounds in the example above. Ask which pack sizes cover each quantity and what the samples will cost.",
         {
           "id": "order",
-          "paragraph": "Keep one sealed card and one small bag of each approved component. When the next order arrives, compare the shade on the same paper stock and repeat the tilt test. A new finish can change how easy it is to read the name behind the window."
+          "paragraph": "Keep one sealed card and a small bag of each approved component with your other greeting card supplies. When new stock arrives, compare the shades on the same paper and repeat the tilt test. A change in finish can make a name behind the window harder to read."
         }
       ]
     ],

@@ -1,0 +1,34 @@
+name: Materialize spring stationery guide
+on:
+  push:
+    branches: [blog-spring-sequins-20261225]
+    paths: ['.github/workflows/spring-guide-build.yml', 'scripts/build-v2-blog-library.mjs']
+permissions:
+  contents: write
+jobs:
+  guide:
+    if: github.repository == 'maxiaoyang57-afk/haibucrafts-b2b-site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Render and verify
+        run: |
+          npm run build:v2-seo
+          npm run build:v2-release
+          npm run release:v2-materialize
+          npm run audit:v2-materialized
+          git status --short
+      - name: Commit only blog and discovery updates to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blog/index.html blog/spring-shaker-card-sequin-mixes/index.html v2-preview/blog/index.html v2-preview/blog/spring-shaker-card-sequin-mixes/index.html v2-preview/seo-production-map.json v2-preview/production-config/file-migration-map.json v2-preview/production-config/sitemap.xml sitemap.xml llms.txt
+          git add -u -- 'v2-preview/*llms*.txt' 'v2-preview/production-config/*llms*.txt' || true
+          git rm .github/workflows/spring-guide-build.yml
+          git diff --cached --stat
+          git commit -m "Render seasonal guide and update discovery files"
+          git push origin HEAD:refs/heads/blog-spring-sequins-20261225

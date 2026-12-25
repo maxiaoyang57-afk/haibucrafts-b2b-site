@@ -21,6 +21,163 @@ const sitemapPath = path.join(previewRoot, 'production-config', 'sitemap.xml');
 
 const articles = [
   {
+    "slug": "spring-shaker-card-sequin-mixes",
+    "category": "Seasonal Paper Crafts",
+    "title": "Spring Shaker Card Sequins for Valentine’s Day, Easter and Mother’s Day",
+    "seoTitle": "Spring Shaker Card Sequins for Three Holidays | HAIBU",
+    "description": "Pair pastel hearts, butterflies and round confetti for three spring shaker cards. Test a gift tag, check sequin movement and plan a wholesale order.",
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "lastReviewed": "December 25, 2026",
+    "scopeReview": false,
+    "inquirySource": "spring-shaker-cards",
+    "inquiryCategory": "sequins-glitter-confetti",
+    "inquirySku": "MA602",
+    "inquiryName": "Pastel Mini Heart Sequins",
+    "dek": "Hold a shaker card upright. Where do the sequins settle? That little pile along the bottom edge can frame a message, hide a name or turn into a patch of spring flowers. Design for that first view.",
+    "introduction": "A stationery shop can use the same window and backing stock for three spring releases. Start with a sample of MA274 round confetti. Change the printed scene and choose a second shape for each occasion. Keep the two supplies in separate bags while you test. That way, a single scoop of rounds can serve all three designs.",
+    "image": {
+      "src": "/assets/images/products/pastel-mini-heart-sequins.webp",
+      "width": 1000,
+      "height": 1000,
+      "alt": "Pastel mini heart sequins, product code MA602",
+      "caption": "MA602 · Pastel mini hearts for the moving layer of a Valentine card or gift tag."
+    },
+    "sections": [
+      [
+        "Valentine’s Day • A pocket full of hearts",
+        "Print an open envelope near the lower edge of the window. Put a few MA602 pastel heart sequins inside the chamber, then add MA274 rounds a pinch at a time. Tap the card on the table. The hearts should settle inside the printed envelope with the greeting still visible above it.",
+        {
+          "id": "hearts",
+          "paragraph": "For a matching gift tag, trace the smaller opening on paper first. Lay a heart in its narrowest corner. If it turns sideways and catches, try a wider opening or place one heart on the outside as a fixed accent."
+        }
+      ],
+      [
+        "Easter • Butterflies over an egg hunt",
+        "Print three eggs in the grass across the bottom of the backing card. Use MA601 pastel butterfly confetti above them and just enough rounds to scatter between the eggs. Leave the top half of the window open so a butterfly has room to travel when you tilt the card.",
+        {
+          "id": "easter",
+          "image": {
+            "src": "/assets/images/products/pastel-butterfly-confetti-bowl.webp",
+            "width": 1000,
+            "height": 1000,
+            "alt": "Pastel butterfly confetti, product code MA601",
+            "caption": "MA601 · Test the full wingspan in a curved window before approving the cut."
+          },
+          "paragraph": "Try a sample cut from the egg-shaped die you plan to use. If a wing sticks at the narrow end, fix a butterfly on the backing outside the moving area and let the rounds move inside. The egg artwork comes from your printed card."
+        }
+      ],
+      [
+        "Mother’s Day • A bouquet with a handwritten tag",
+        "Print a vase and stems on the backing. Attach a few MA601 butterflies around the outside of the window. Put MA602 hearts inside so they gather at the rim of the vase. Tie the matching tag below the window and leave the name panel clear.",
+        {
+          "id": "bouquet",
+          "paragraph": "Place the finished card in its envelope and pull it out by the fold. If the raised wings snag, move those pieces inside a wider paper border. Photograph the card upright beside its matching tag to check the pair at listing size."
+        }
+      ],
+      [
+        "How much shaker filler goes in each card?",
+        "Build two identical windows. Put the same number of hearts into both. Add one small scoop of rounds to the first and two to the second. Tilt each card left, right and upright. Pick the lighter fill if both show the message and the shapes travel freely.",
+        {
+          "id": "trial",
+          "image": {
+            "src": "/assets/images/products/batch-2026-10-18-supplement/ma274/ma274-mixed-round-craft-confetti-sequins-01.jpg",
+            "width": 570,
+            "height": 612,
+            "alt": "Mixed Round Craft Confetti Sequins product reference, product code MA274",
+            "caption": "MA274 · Mixed round craft confetti. The catalog lists 4–6 mm. Check clearance with your own spacer and window."
+          },
+          "paragraph": "Weigh the loose rounds for ten approved cards together. For example, if they weigh 6 g, each card takes 0.6 g on average. For 150 cards that use rounds, plan 90 g before samples and spares. Count any butterflies promised per card on a separate line."
+        }
+      ],
+      [
+        "How to order wholesale sequins for the next print run",
+        "Send the supplier a photo of the upright card, a short tilt video and the inside width and depth of the window. Give each product code its own quantity. Ask about available colors, sample packs, minimums and delivery to your postal code before setting a launch date.",
+        {
+          "id": "order",
+          "paragraph": "Keep one sealed card and one small bag of each approved component. When the next order arrives, compare the shade on the same paper stock and repeat the tilt test. A new finish can change how easy it is to read the name behind the window."
+        }
+      ]
+    ],
+    "workingTable": {
+      "caption": "Three combinations to sample",
+      "headings": [
+        "Occasion",
+        "Start with",
+        "Pair with"
+      ],
+      "rows": [
+        [
+          "Valentine’s Day",
+          [
+            "MA602 mini hearts",
+            "/v2-preview/products/sequins-glitter-confetti/ma602-pastel-mini-heart-sequins/"
+          ],
+          [
+            "MA274 rounds",
+            "/v2-preview/products/sequins-glitter-confetti/ma274-mixed-round-craft-confetti-sequins/"
+          ]
+        ],
+        [
+          "Easter",
+          [
+            "MA601 butterflies",
+            "/v2-preview/products/sequins-glitter-confetti/ma601-pastel-butterfly-confetti-bowl/"
+          ],
+          [
+            "MA274 rounds",
+            "/v2-preview/products/sequins-glitter-confetti/ma274-mixed-round-craft-confetti-sequins/"
+          ]
+        ],
+        [
+          "Mother’s Day",
+          [
+            "MA602 mini hearts",
+            "/v2-preview/products/sequins-glitter-confetti/ma602-pastel-mini-heart-sequins/"
+          ],
+          [
+            "MA601 butterflies",
+            "/v2-preview/products/sequins-glitter-confetti/ma601-pastel-butterfly-confetti-bowl/"
+          ]
+        ]
+      ]
+    },
+    "checklist": [
+      "Window width and depth",
+      "Photo after the contents settle",
+      "Quantity by code and unit",
+      "Acceptable colors",
+      "Destination and arrival date"
+    ],
+    "note": "The cards, tags and sample weights are design examples. Confirm pack options for each sequin code separately. Paper, printed artwork and finished stationery are project materials.",
+    "links": [
+      [
+        "Pastel mini heart sequins · MA602",
+        "/v2-preview/products/sequins-glitter-confetti/ma602-pastel-mini-heart-sequins/"
+      ],
+      [
+        "Pastel butterfly confetti · MA601",
+        "/v2-preview/products/sequins-glitter-confetti/ma601-pastel-butterfly-confetti-bowl/"
+      ],
+      [
+        "Mixed round confetti · MA274",
+        "/v2-preview/products/sequins-glitter-confetti/ma274-mixed-round-craft-confetti-sequins/"
+      ],
+      [
+        "Check sequin size against a shaker window",
+        "/v2-preview/blog/sequin-size-chart-shaker-cards/"
+      ],
+      [
+        "Browse wholesale sequins and confetti",
+        "/v2-preview/products/sequins-glitter-confetti/"
+      ],
+      [
+        "Plan a seasonal craft assortment",
+        "/v2-preview/blog/seasonal-craft-assortment-planning/"
+      ]
+    ]
+  },
+  {
     slug: 'flower-slime-add-ins',
     category: 'Slime & Packaging',
     title: 'Flower Slime Add‑Ins: Top the Jar or Pack a DIY Pouch?',

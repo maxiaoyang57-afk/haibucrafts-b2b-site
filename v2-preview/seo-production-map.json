@@ -146,7 +146,7 @@
       "description": "Read practical HAIBUCRAFT guides about wholesale product briefs, sample approval, packaging, quality checkpoints and custom sourcing.",
       "type": "website",
       "index": true,
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-25"
     },
     {
       "previewPath": "/v2-preview/products/polymer-clay-slices/yx053-dragon-fruit-polymer-clay-slices-for-bulk-craft-sourcing-yx053/",
@@ -12021,6 +12021,16 @@
       "index": false,
       "generatedProduct": true,
       "archivedCatalogReference": true
+    },
+    {
+      "previewPath": "/v2-preview/blog/spring-shaker-card-sequin-mixes/",
+      "productionPath": "/blog/spring-shaker-card-sequin-mixes/",
+      "title": "Spring Shaker Card Sequins for Three Holidays | HAIBU",
+      "description": "Pair pastel hearts, butterflies and round confetti for three spring shaker cards. Test a gift tag, check sequin movement and plan a wholesale order.",
+      "type": "article",
+      "index": true,
+      "lastModified": "2026-12-25",
+      "generatedBlog": true
     },
     {
       "previewPath": "/v2-preview/blog/flower-slime-add-ins/",

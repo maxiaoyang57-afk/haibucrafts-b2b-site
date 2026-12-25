@@ -8401,6 +8401,13 @@
       "generatedProduct": true
     },
     {
+      "source": "v2-preview/blog/spring-shaker-card-sequin-mixes/index.html",
+      "destination": "blog/spring-shaker-card-sequin-mixes/index.html",
+      "action": "create",
+      "productionPath": "/blog/spring-shaker-card-sequin-mixes/",
+      "generatedBlog": true
+    },
+    {
       "source": "v2-preview/blog/flower-slime-add-ins/index.html",
       "destination": "blog/flower-slime-add-ins/index.html",
       "action": "create",

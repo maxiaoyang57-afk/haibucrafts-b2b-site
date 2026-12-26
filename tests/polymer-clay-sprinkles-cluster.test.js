@@ -68,7 +68,7 @@ test('SEO map sitemap and AI discovery expose the sprinkles collection', async (
   }
   for(const relative of ['llms.txt',path.join('v2-preview','production-config','llms.txt')]){
     const txt=await readFile(path.join(root,relative),'utf8');
-    assert.ok(txt.includes('Polymer clay sprinkles wholesale: '+canonical));
+    assert.ok(txt.includes('[Polymer clay sprinkles wholesale]('+canonical+')'));
   }
   const builder=await readFile(path.join(root,'scripts','build-v2-ai-discovery.mjs'),'utf8');
   assert.ok(builder.includes('/products/polymer-clay-slices-wholesale/polymer-clay-sprinkles-wholesale/'));

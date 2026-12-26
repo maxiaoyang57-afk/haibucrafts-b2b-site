@@ -61,7 +61,7 @@ test('SEO map, sitemap and AI discovery expose the candy slime collection', asyn
 
   for (const relative of ['llms.txt', path.join('v2-preview','production-config','llms.txt')]) {
     const llms = await readFile(path.join(root, relative), 'utf8');
-    assert.ok(llms.includes('Candy and mini food charms for slime: ' + canonical));
+    assert.ok(llms.includes('[Candy and mini food charms for slime](' + canonical + ')'));
   }
 
   const builder = await readFile(path.join(root, 'scripts', 'build-v2-ai-discovery.mjs'), 'utf8');

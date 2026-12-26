@@ -1,0 +1,45 @@
+name: Size Haibu home grid assets
+on:
+  push:
+    branches: [perf/haibu-home-20261226]
+    paths: [.github/workflows/home-grid-prep.yml]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Prepare only homepage assets and discovery links
+        shell: bash
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = 5785a894d485247f27262f508d7e31d17024e39d
+          python3 - <<'PYBUILD'
+          from pathlib import Path
+          import re
+          p=Path('v2-preview/index.html')
+          s=p.read_text()
+          def size(m):
+           assert 'loading="lazy"' in m[0] and ' sizes=' not in m[0]
+           return m[0][:-1]+' sizes="auto, (max-width: 680px) 48vw, min(24vw, 285px)">'
+          s,n=re.subn(r'<a class="(?:home-product-card|category-visual-card)"[^>]*><img [^>]+>',size,s)
+          assert n==12
+          p.write_text(s)
+          PYBUILD
+          node scripts/build-v2-release-candidate.mjs
+          cp .release-candidate/site-v2/index.html index.html
+          git add index.html v2-preview/index.html
+          git diff --cached --check
+          git diff --cached --stat
+          test "$(grep -c 'sizes="auto,' index.html)" -eq 12
+          node --test tests/homepage-product-first.test.js tests/ai-discovery.test.js
+          npm run audit:v2-materialized
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Match lazy product downloads to actual card width on homepage"
+          git push origin HEAD:refs/heads/perf/haibu-home-20261226

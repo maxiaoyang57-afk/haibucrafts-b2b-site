@@ -173,6 +173,9 @@ c:['Christmas','SLM26529 MA175 RW26796','Plan a festive assortment and request d
 const seasons=['vepm','vepm','epmj','mjs','jsh','shc','hcs','hct','hct','ctv','ctv','vec','vepm'],uk=['vem','mve','ems','ems','shc','shc','hcs','hcs','hcs','chv','cve','vem','vem'];
 let active,keys,reviewing=false;
 const media=matchMedia('(max-width:680px)');
+// Only the small chooser icons use thumbnails. Keep full images in the product dialog.
+const thumbRoot=new URL('holiday-thumbs/',document.currentScript.src);
+const thumb=sku=>new URL(sku+'.webp',thumbRoot).href;
 const island=el('island'),trigger=el('season'),tray=el('tray');
 let pin=false,hideTimer,hoverTimer;
 function drawTiles(full=false){
@@ -180,7 +183,7 @@ function drawTiles(full=false){
  el('allSeason').lastElementChild.textContent=full?'Seasonal picks':'All 9 themes';
  el('tiles').innerHTML=(full?Object.keys(themes):keys.slice(0,3)).map(key=>{
   const [name,skus]=themes[key];
-  return '<button type="button" aria-haspopup="dialog" data-holiday="'+key+'"><span><img src="'+db[skus.split(' ')[0]].img+'" alt=""></span><b>'+name+'</b></button>';
+  return '<button type="button" aria-haspopup="dialog" data-holiday="'+key+'"><span><img src="'+thumb(skus.split(' ')[0])+'" alt=""></span><b>'+name+'</b></button>';
  }).join('');
  el('tiles').scrollTop=0;
 }
@@ -231,7 +234,7 @@ document.addEventListener('keydown',e=>{if(!modal.open&&e.key==='Escape'&&island
 island.addEventListener('focusout',e=>{if(!media.matches&&e.relatedTarget&&!island.contains(e.relatedTarget))setTray(false)});
 const originalTitle=el("home-heading").textContent;
 move();media.addEventListener('change',move);
-function season(){if(!media.matches){if(modal.open)modal.close();setTray(false)}keys=(/^en-GB$/i.test(navigator.language)?uk:seasons)[new Date().getMonth()+1].split('');active=keys[0];el('lead').textContent=keys.slice(0,2).map(k=>themes[k][0]).join(' & ');el('mini').innerHTML=keys.slice(0,3).map(k=>'<img src="'+db[themes[k][1].split(' ')[0]].img+'" alt="">').join('');}
+function season(){if(!media.matches){if(modal.open)modal.close();setTray(false)}keys=(/^en-GB$/i.test(navigator.language)?uk:seasons)[new Date().getMonth()+1].split('');active=keys[0];el('lead').textContent=keys.slice(0,2).map(k=>themes[k][0]).join(' & ');el('mini').innerHTML=keys.slice(0,3).map(k=>'<img src="'+thumb(themes[k][1].split(' ')[0])+'" alt="">').join('');}
 season();
 el("dock").hidden=false;
 

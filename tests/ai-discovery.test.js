@@ -10,6 +10,10 @@ test('AI discovery guide stays aligned with the reconciled catalog and productio
   const guide = await read('v2-preview/production-config/llms.txt');
   const catalog = JSON.parse(await read('v2-preview/assets/product-catalog.json'));
   assert.match(guide, /^# HAIBUCRAFT/m);
+  assert.equal(guide, await read('llms.txt'));
+  const links = [...guide.matchAll(/^- \[[^\]]+\]\((https:\/\/www\.haibucrafts\.com\/[^\s)]*)\)/gm)];
+  assert.ok(links.length >= 31);
+  assert.equal(links.length, guide.split('https://').length - 1);
   assert.match(guide, /https:\/\/www\.haibucrafts\.com\/sitemap\.xml/);
   assert.doesNotMatch(guide, /\/v2-preview\//);
   assert.doesNotMatch(guide, /Site V2 Preview|Preview branch|Not published to production/i);
@@ -20,6 +24,6 @@ test('AI discovery guide stays aligned with the reconciled catalog and productio
     ['sequins-glitter-confetti', 'Sequins & Glitter Confetti', '/products/sequins-glitter-confetti/']
   ]) {
     const count = catalog.products.filter((product) => product.category === category).length;
-    assert.match(guide, new RegExp(`- ${label}: https://www\\.haibucrafts\\.com${productionPath.replaceAll('/', '\\/')} \\(${count} catalog SKUs\\)`));
+    assert.ok(guide.includes(`- [${label}](https://www.haibucrafts.com${productionPath}): (${count} catalog SKUs)`));
   }
 });

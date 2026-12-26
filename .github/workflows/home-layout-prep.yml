@@ -1,0 +1,101 @@
+name: Prepare Haibu homepage previews
+on:
+  push:
+    branches: [perf/haibu-home-20261226]
+    paths: [.github/workflows/home-layout-prep.yml]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Prepare only homepage assets and discovery links
+        shell: bash
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = 58fb576cfcdc32a000a24b55eef8aee0b60a0972
+          if ! command -v convert; then sudo apt-get update && sudo apt-get install -y imagemagick; fi
+          python3 - <<'PYBUILD'
+          from pathlib import Path
+          import re,json,subprocess
+          def edit(path,fn):
+           p=Path(path)
+           a=p.read_text()
+           b=fn(a)
+           assert b!=a,path
+           p.write_text(b)
+          def homepage(s):
+           for src in ['components.js','seasonal.js']:
+            s=re.sub(r' *<script src="assets/'+re.escape(src)+r'"(?: defer)?></script>\n','',s)
+           s=s.replace('<script src="assets/site-v2.js">','<script src="assets/site-v2.js" defer>')
+           early='''  <!-- Resolve the header, consent row and seasonal layout before first paint. -->
+            <link rel="stylesheet" href="assets/footer-related-v2.css">
+            <link rel="stylesheet" href="assets/accessibility.css">
+            <link rel="stylesheet" href="assets/brand-v2.css">
+            <link rel="stylesheet" href="assets/quote-list.css?v=20260929-compact">
+            <script src="assets/components.js" defer blocking="render"></script>
+            <script src="assets/seasonal.js" defer blocking="render"></script>
+          '''
+           s=s.replace('</head>',early+'</head>')
+           def hero(m):
+            tag=m[0]
+            if 'yx3194/' in tag:
+             tag=tag.replace('loading="lazy"', 'loading="eager" fetchpriority="high"')
+             tag=tag.replace('(max-width: 900px) 210px, 255px','(max-width: 980px) 46vw, min(32vw, 410px)')
+            if 'slm10008/' in tag:
+             tag=tag.replace('fetchpriority="high"','loading="eager"')
+             tag=tag.replace('900px) 210px, 290px','980px) 22vw, min(18vw, 220px)')
+            return tag
+           return re.sub(r'<img [^>]+>',hero,s,count=3)
+          edit('v2-preview/index.html',homepage)
+          def season(s):
+           db=json.loads(s.split('const db=')[1].split(';\n')[0])
+           keys=re.findall(r"^[a-z]:\['[^']*','([A-Z0-9]+) ",s,re.M)
+           assert len(keys)==9,keys
+           dest=Path('v2-preview/assets/holiday-thumbs')
+           dest.mkdir(exist_ok=True)
+           for k in keys:
+            subprocess.run(['convert','.'+db[k]['img'],'-auto-orient','-thumbnail','120x120^','-gravity','center','-extent','120x120','-strip','-quality','81',str(dest/(k+'.webp'))],check=True)
+           s=s.replace('const island=',"""// Only the small chooser icons use thumbnails. Keep full images in the product dialog.
+          const thumbRoot=new URL('holiday-thumbs/',document.currentScript.src);
+          const thumb=sku=>new URL(sku+'.webp',thumbRoot).href;
+          const island=""")
+           return s.replace("db[skus.split(' ')[0]].img","thumb(skus.split(' ')[0])").replace("db[themes[k][1].split(' ')[0]].img","thumb(themes[k][1].split(' ')[0])")
+          edit('v2-preview/assets/seasonal.js',season)
+          def guide(s):
+           return re.sub(r'\x60- (.+?): (\$\{origin\}[^\x60 ]+)([^\x60]*)\x60',lambda m:chr(96)+'- ['+m[1]+']('+m[2]+')'+(':'+m[3] if m[3] else '')+chr(96),s)
+          edit('scripts/build-v2-ai-discovery.mjs',guide)
+          def test(s):
+           s=s.replace('  assert.match(guide, /^# HAIBUCRAFT/m);',r'''  assert.match(guide, /^# HAIBUCRAFT/m);
+            assert.equal(guide, await read('llms.txt'));
+            const links = [...guide.matchAll(/^- \[[^\]]+\]\((https:\/\/www\.haibucrafts\.com\/[^\s)]*)\)/gm)];
+            assert.ok(links.length >= 31);
+            assert.equal(links.length, guide.split('https://').length - 1);''')
+           return re.sub(r'    assert.match\(guide, new RegExp.*', '    assert.ok(guide.includes('+chr(96)+'- [${label}](https://www.haibucrafts.com${productionPath}): (${count} catalog SKUs)'+chr(96)+'));',s)
+          edit('tests/ai-discovery.test.js',test)
+          edit('tests/candy-slime-cluster.test.js',lambda s:s.replace("'Candy and mini food charms for slime: ' + canonical","'[Candy and mini food charms for slime](' + canonical + ')'"))
+          edit('tests/polymer-clay-sprinkles-cluster.test.js',lambda s:s.replace("'Polymer clay sprinkles wholesale: '+canonical","'[Polymer clay sprinkles wholesale]('+canonical+')'"))
+          PYBUILD
+          set -eu
+          node scripts/build-v2-ai-discovery.mjs
+          node scripts/build-v2-release-candidate.mjs
+          out=.release-candidate/site-v2
+          cp "$out"/{index.html,llms.txt} .
+          cp "$out"/assets/v2/seasonal.js assets/v2/
+          cp -r "$out"/assets/v2/holiday-thumbs assets/v2/
+          git add index.html llms.txt assets/v2/{seasonal.js,holiday-thumbs} v2-preview/index.html v2-preview/production-config/llms.txt v2-preview/assets/{seasonal.js,holiday-thumbs} scripts/build-v2-ai-discovery.mjs tests/{ai-discovery,candy-slime-cluster,polymer-clay-sprinkles-cluster}.test.js
+          git diff --cached --check
+          git diff --cached --stat
+          test "$(git diff --cached --name-only | wc -l)" -eq 28
+          npm test
+          npm run audit:v2-seo
+          npm run audit:v2-materialized
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Stabilize Haibu header and seasonal picker, size product images and publish Markdown discovery links"
+          git push origin HEAD:refs/heads/perf/haibu-home-20261226

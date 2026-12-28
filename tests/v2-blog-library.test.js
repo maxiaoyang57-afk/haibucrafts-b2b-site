@@ -7,13 +7,13 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const previewRoot = path.join(root, 'v2-preview');
 
-test('blog library publishes thirty linked buyer resources', async () => {
+test('blog library publishes thirty-one linked buyer resources', async () => {
   const seoMap = JSON.parse(await readFile(path.join(previewRoot, 'seo-production-map.json'), 'utf8'));
   const routes = seoMap.routes.filter((route) => route.generatedBlog);
-  assert.equal(routes.length, 30);
+  assert.equal(routes.length, 31);
 
   const hub = await readFile(path.join(previewRoot, 'blog', 'index.html'), 'utf8');
-  assert.equal((hub.match(/class="blog-guide-card"/g) || []).length, 30);
+  assert.equal((hub.match(/class="blog-guide-card"/g) || []).length, 31);
 
   for (const route of routes) {
     const relative = route.previewPath.slice('/v2-preview/'.length);
@@ -41,6 +41,7 @@ test('blog library publishes thirty linked buyer resources', async () => {
       assert.match(html, /class="blog-article-body"/);
     }
     const inquirySources = {
+      'bulk-sequins-pieces-per-gram': 'sequin-count-guide',
       'spring-shaker-card-sequin-mixes': 'spring-shaker-cards',
       'sequin-size-chart-shaker-cards': 'sequin-size-chart',
       'bulk-polymer-clay-sprinkles-kit-packing': 'polymer-clay-kit-packing',
@@ -58,6 +59,12 @@ test('blog library publishes thirty linked buyer resources', async () => {
       assert.ok(html.includes('200 standard bags'));
       assert.ok(html.includes('yx053-dragon-fruit-polymer-clay-slices-for-bulk-craft-sourcing-yx053/'));
       assert.ok(html.includes('slm26529-wholesale-christmas-slime-filler-mix-with-polymer-clay-sprinkles-resin-gingerbread-charms/'));
+    }
+    if (slug === 'bulk-sequins-pieces-per-gram') {
+      assert.ok(hub.includes(route.previewPath));
+      assert.ok(html.includes('product_code=MA059'));
+      assert.ok(html.includes('ma059-rainbow-star-glitter-confetti/'));
+      assert.ok(html.includes('595 complete kits'));
     }
     if (slug === 'spring-shaker-card-sequin-mixes') {
       assert.ok(hub.includes(route.previewPath));

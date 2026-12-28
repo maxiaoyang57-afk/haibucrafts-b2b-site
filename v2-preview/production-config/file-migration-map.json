@@ -8401,6 +8401,13 @@
       "generatedProduct": true
     },
     {
+      "source": "v2-preview/blog/bulk-sequins-pieces-per-gram/index.html",
+      "destination": "blog/bulk-sequins-pieces-per-gram/index.html",
+      "action": "create",
+      "productionPath": "/blog/bulk-sequins-pieces-per-gram/",
+      "generatedBlog": true
+    },
+    {
       "source": "v2-preview/blog/spring-shaker-card-sequin-mixes/index.html",
       "destination": "blog/spring-shaker-card-sequin-mixes/index.html",
       "action": "create",

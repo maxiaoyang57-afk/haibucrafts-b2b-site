@@ -21,6 +21,119 @@ const sitemapPath = path.join(previewRoot, 'production-config', 'sitemap.xml');
 
 const articles = [
   {
+    "slug": "bulk-sequins-pieces-per-gram",
+    "category": "Sequin Buying Guide",
+    "title": "How Many Sequins Are in a 500 g Bag?",
+    "seoTitle": "Bulk Sequins by Weight — How Many Pieces per Gram? | HAIBU",
+    "description": "Estimate pieces per gram from three samples of bulk sequins. See how a small change in weight can leave a 600-kit order five kits short.",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "lastReviewed": "December 28, 2026",
+    "scopeReview": false,
+    "inquirySource": "sequin-count-guide",
+    "inquiryCategory": "sequins-glitter-confetti",
+    "inquirySku": "MA059",
+    "inquiryName": "MA059 Star Confetti",
+    "dek": "A 500 g bag can cover 625 kits on paper and still leave you five kits short of a 600-kit order. In this example, the difference comes down to six hundredths of a gram in a counted sample.",
+    "introduction": "To estimate pieces per gram, divide the number of sequins you counted by their net weight in grams. Multiply by the usable bag weight, then divide by the number required per kit. Round down to complete kits. If your label promises an exact count, check that count before sealing each pack.",
+    "image": {
+      "src": "/assets/images/products/batch-2026-10-18-supplement/ma059/ma059-rainbow-star-glitter-confetti-01.jpg",
+      "width": 642,
+      "height": 604,
+      "alt": "MA059 loose four-point stars in mixed colors",
+      "caption": "MA059 four-point stars. The catalog lists 4 mm and 500 g per bag. Confirm the current net fill, color selection and order minimum separately."
+    },
+    "sections": [
+      [
+        "Decide what the kit promises",
+        "A refill pouch marked by weight can be filled on a scale. A kit with 200 stars needs a count check. A kit with 100 silver stars and 100 blue stars needs two separate counts. A mixed bag can meet the total weight while running out of blue halfway through packing.",
+        {
+          "id": "brief",
+          "paragraph": "For an order that depends on color, request separate colors or ask for a counted assortment. Check availability before printing the kit label."
+        }
+      ],
+      [
+        "Weigh three groups from the same lot",
+        "Take material from three parts of the bag. Set the empty tray on the scale and zero it. Count 300 usable stars onto the tray, spreading them out so you can separate any that cling together. Record the net weight, empty the tray and repeat twice.",
+        {
+          "id": "sample",
+          "paragraph": "If the scale barely changes when you add pieces, count a larger group or use a finer scale. Keep the group size the same across all three readings. Repeat the exercise when the shape, finish or lot changes."
+        }
+      ],
+      [
+        "Could one bag cover 600 kits?",
+        "Suppose the three groups weigh 1.14 g, 1.20 g and 1.26 g. These are illustrative readings, with no allowance for damaged pieces or spills. Together they give 900 ÷ 3.60 = 250 pieces per gram. At that average, 500 g yields an estimated 125,000 stars, enough for 625 kits of 200.",
+        {
+          "id": "yield",
+          "paragraph": "Now use the heaviest group. Each kit takes 200 × 1.26 ÷ 300 = 0.84 g. A 500 g bag would fill 595 complete kits at that rate. The last five kits would take the order to 504 g. This is one planning scenario. A new lot can fall outside the sample range."
+        }
+      ],
+      [
+        "What to do about a 4 g gap",
+        "Ask whether a small top-up from the same lot is available. If the supplier sells only whole 500 g bags, compare the cost of two bags with a quote for 600 counted pouches. Add any sample stock or packing allowance before rounding up the order.",
+        {
+          "id": "purchase",
+          "paragraph": "Keep a labeled portion of the approved lot. When the next bag arrives, compare the weight of another 300 stars and hand-count a trial pouch before using the old scale setting."
+        }
+      ],
+      [
+        "A quote request you can reuse",
+        "“Please quote MA059 for 600 pouches of 200 four-point stars each, mixed colors accepted. We need 120,000 usable pieces. Please compare loose bags with counted pouches, confirm the net weight per bag and explain how you check the count. Can you provide a sample from the proposed lot?”",
+        {
+          "id": "quote",
+          "paragraph": "Add your delivery country, postal code, required arrival date and any label artwork. Ask for the minimum order and freight for each packing option."
+        }
+      ]
+    ],
+    "workingTable": {
+      "caption": "Example yield for a 500 g net bag at 200 pieces per kit",
+      "headings": [
+        "Basis",
+        "Grams per kit",
+        "Full kits"
+      ],
+      "rows": [
+        [
+          "1.14 g per 300",
+          "0.76 g",
+          "657"
+        ],
+        [
+          "1.20 g per 300",
+          "0.80 g",
+          "625"
+        ],
+        [
+          "1.26 g per 300",
+          "0.84 g",
+          "595"
+        ]
+      ]
+    },
+    "checklist": [
+      "Product code and lot reference",
+      "Pieces per pouch and color requirements",
+      "Net sample weights and scale precision",
+      "Loose bags or counted pouches",
+      "Destination, postal code and arrival date"
+    ],
+    "note": "These sample weights illustrate the calculation. Actual MA059 yield requires a counted sample from the lot you plan to buy.",
+    "links": [
+      [
+        "MA059 four-point stars",
+        "/v2-preview/products/sequins-glitter-confetti/ma059-rainbow-star-glitter-confetti/"
+      ],
+      [
+        "Browse bulk sequins and confetti",
+        "/v2-preview/products/sequins-glitter-confetti/"
+      ],
+      [
+        "More buying guides",
+        "/v2-preview/blog/"
+      ]
+    ]
+  },
+  {
     "slug": "spring-shaker-card-sequin-mixes",
     "category": "Seasonal Paper Crafts",
     "title": "Shaker Card Supplies and Craft Sequins for Spring Holidays",

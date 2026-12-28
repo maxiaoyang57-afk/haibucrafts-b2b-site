@@ -146,7 +146,7 @@
       "description": "Read practical HAIBUCRAFT guides about wholesale product briefs, sample approval, packaging, quality checkpoints and custom sourcing.",
       "type": "website",
       "index": true,
-      "lastModified": "2026-12-25"
+      "lastModified": "2026-12-28"
     },
     {
       "previewPath": "/v2-preview/products/polymer-clay-slices/yx053-dragon-fruit-polymer-clay-slices-for-bulk-craft-sourcing-yx053/",
@@ -12021,6 +12021,16 @@
       "index": false,
       "generatedProduct": true,
       "archivedCatalogReference": true
+    },
+    {
+      "previewPath": "/v2-preview/blog/bulk-sequins-pieces-per-gram/",
+      "productionPath": "/blog/bulk-sequins-pieces-per-gram/",
+      "title": "Bulk Sequins by Weight — How Many Pieces per Gram? | HAIBU",
+      "description": "Estimate pieces per gram from three samples of bulk sequins. See how a small change in weight can leave a 600-kit order five kits short.",
+      "type": "article",
+      "index": true,
+      "lastModified": "2026-12-28",
+      "generatedBlog": true
     },
     {
       "previewPath": "/v2-preview/blog/spring-shaker-card-sequin-mixes/",

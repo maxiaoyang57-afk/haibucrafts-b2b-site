@@ -28,13 +28,22 @@ test('homepage identifies the HAIBUCRAFT website and organization', async () => 
 test('all buyer guides show matching author and scope-review information', async () => {
   const blogRoot = path.join(previewRoot, 'blog');
   const directories = (await readdir(blogRoot, { withFileTypes: true })).filter((entry) => entry.isDirectory());
-  assert.equal(directories.length, 31);
+  assert.equal(directories.length, 32);
 
   for (const directory of directories) {
     const html = await read(path.join('blog', directory.name, 'index.html'));
     const posting = structuredData(html).find((entry) => entry['@type'] === 'BlogPosting');
     assert.equal(posting?.author?.name, 'HAIBUCRAFT Buyer Resources');
     assert.equal(posting?.author?.url, 'https://www.haibucrafts.com/about/editorial-policy/');
+    if (directory.name === 'reliable-wholesale-craft-supplier-china') {
+      assert.equal(posting.reviewedBy, undefined);
+      assert.equal(posting.datePublished, '2027-01-02');
+      assert.equal(posting.dateModified, '2027-01-02');
+      assert.ok(html.includes('By <a href="/v2-preview/about/editorial-policy/">HAIBUCRAFT Buyer Resources</a>'));
+      assert.ok(html.includes('Updated January 2, 2027'));
+      assert.doesNotMatch(html, /Scope reviewed by/);
+      continue;
+    }
     if (directory.name === 'bulk-sequins-pieces-per-gram') {
       assert.equal(posting.reviewedBy, undefined);
       assert.equal(posting.datePublished, '2026-12-28');

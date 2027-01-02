@@ -643,6 +643,17 @@ const articles = [
     "datePublished": "2026-12-22",
     "dateModified": "2026-12-22",
     "standalone": true
+  },
+  {
+    "slug": "reliable-wholesale-craft-supplier-china",
+    "category": "Supplier Selection",
+    "title": "How to Find a Reliable Wholesale Craft Supplier in China",
+    "seoTitle": "How to Find a Reliable Wholesale Craft Supplier in China",
+    "description": "Use a two-item trial order to evaluate a craft supplier in China. See how HAIBU handles samples, bulk quantities, packing and repeat orders.",
+    "summary": "Compare loose and portioned quotes for 300 craft kits. Check motif counts, packing and delivery before ordering another batch.",
+    "datePublished": "2027-01-02",
+    "dateModified": "2027-01-02",
+    "standalone": true
   }
 ];
 

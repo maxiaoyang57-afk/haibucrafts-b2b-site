@@ -146,7 +146,7 @@
       "description": "Read practical HAIBUCRAFT guides about wholesale product briefs, sample approval, packaging, quality checkpoints and custom sourcing.",
       "type": "website",
       "index": true,
-      "lastModified": "2026-12-28"
+      "lastModified": "2027-01-02"
     },
     {
       "previewPath": "/v2-preview/products/polymer-clay-slices/yx053-dragon-fruit-polymer-clay-slices-for-bulk-craft-sourcing-yx053/",
@@ -12343,6 +12343,16 @@
       "type": "article",
       "index": true,
       "lastModified": "2026-12-22",
+      "generatedBlog": true
+    },
+    {
+      "previewPath": "/v2-preview/blog/reliable-wholesale-craft-supplier-china/",
+      "productionPath": "/blog/reliable-wholesale-craft-supplier-china/",
+      "title": "How to Find a Reliable Wholesale Craft Supplier in China",
+      "description": "Use a two-item trial order to evaluate a craft supplier in China. See how HAIBU handles samples, bulk quantities, packing and repeat orders.",
+      "type": "article",
+      "index": true,
+      "lastModified": "2027-01-02",
       "generatedBlog": true
     },
     {

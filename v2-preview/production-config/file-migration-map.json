@@ -8618,6 +8618,13 @@
       "generatedBlog": true
     },
     {
+      "source": "v2-preview/blog/reliable-wholesale-craft-supplier-china/index.html",
+      "destination": "blog/reliable-wholesale-craft-supplier-china/index.html",
+      "action": "create",
+      "productionPath": "/blog/reliable-wholesale-craft-supplier-china/",
+      "generatedBlog": true
+    },
+    {
       "source": "v2-preview/quote/index.html",
       "destination": "request-quote/index.html",
       "action": "create",
